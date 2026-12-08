@@ -16,6 +16,7 @@ const audioButton = document.querySelector("#audio-button");
 const nextButton = document.querySelector("#next-button");
 const loadError = document.querySelector("#load-error");
 const confettiLayer = document.querySelector("#confetti-layer");
+const BOARD_DECORATION_SPACE = 91;
 
 let data;
 let currentCategory;
@@ -131,7 +132,8 @@ function renderExercise() {
   if (!currentCategory?.exercises?.length) {
     promptText.textContent = "Esta categoria ainda não tem exercícios.";
     meaningText.textContent = "Adicione exercícios ao arquivo JSON para começar.";
-    board.replaceChildren();
+    clearWordBlocks();
+    board.classList.remove("has-blocks");
     return;
   }
   currentExercise = currentCategory.exercises[currentExerciseIndex];
@@ -164,7 +166,7 @@ function updateProgress() {
 
 function createBlocks(shuffle, restoreSaved = true) {
   const previousOrder = blockElements.length ? getOrderedBlockIndexes() : null;
-  board.replaceChildren();
+  clearWordBlocks();
   board.classList.add("has-blocks");
   blockElements = currentExercise.blocks.map((text, index) => {
     const block = document.createElement("div");
@@ -190,7 +192,7 @@ function createBlocks(shuffle, restoreSaved = true) {
     if (Array.isArray(savedPositions) && savedPositions.length === blockElements.length && savedPositions.every(point => Number.isFinite(point.x) && Number.isFinite(point.y))) {
       blockElements.forEach((block, index) => {
         block.style.left = `${clamp(savedPositions[index].x, 3, board.clientWidth - block.offsetWidth - 3)}px`;
-        block.style.top = `${clamp(savedPositions[index].y, 3, board.clientHeight - block.offsetHeight - 3)}px`;
+        block.style.top = `${clamp(savedPositions[index].y, 3, getBlockPlayHeight() - block.offsetHeight - 3)}px`;
       });
     } else {
       positionBlocks(shuffle, previousOrder);
@@ -205,7 +207,7 @@ function createBlocks(shuffle, restoreSaved = true) {
 
 function positionBlocks(shuffle, previousOrder = null) {
   const w = board.clientWidth;
-  const h = board.clientHeight;
+  const h = getBlockPlayHeight();
   const order = blockElements.map((_, index) => index);
   if (shuffle) {
     for (let i = order.length - 1; i > 0; i--) {
@@ -277,7 +279,7 @@ function onPointerMove(event) {
   const x = event.clientX - boardRect.left - offsetX;
   const y = event.clientY - boardRect.top - offsetY;
   element.style.left = `${clamp(x, 3, board.clientWidth - element.offsetWidth - 3)}px`;
-  element.style.top = `${clamp(y, 3, board.clientHeight - element.offsetHeight - 3)}px`;
+  element.style.top = `${clamp(y, 3, getBlockPlayHeight() - element.offsetHeight - 3)}px`;
 }
 
 function onPointerUp(event) {
@@ -297,7 +299,7 @@ function onBlockKeyDown(event) {
   event.preventDefault();
   const [dx, dy] = moves[event.key];
   element.style.left = `${clamp(parseFloat(element.style.left) + dx, 3, board.clientWidth - element.offsetWidth - 3)}px`;
-  element.style.top = `${clamp(parseFloat(element.style.top) + dy, 3, board.clientHeight - element.offsetHeight - 3)}px`;
+  element.style.top = `${clamp(parseFloat(element.style.top) + dy, 3, getBlockPlayHeight() - element.offsetHeight - 3)}px`;
   saveProgress();
 }
 
@@ -455,6 +457,12 @@ function reshuffle() {
 
 function sameWords(a, b) { return a.length === b.length && a.every((word, index) => word === b[index]); }
 function clamp(value, min, max) { return Math.min(Math.max(value, min), Math.max(min, max)); }
+function getBlockPlayHeight() { return Math.max(60, board.clientHeight - BOARD_DECORATION_SPACE); }
+
+function clearWordBlocks() {
+  board.querySelectorAll(".word-block").forEach(block => block.remove());
+  blockElements = [];
+}
 
 function getTileColors(index, count) {
   if (count <= tilePalette.length) return tilePalette[index];
