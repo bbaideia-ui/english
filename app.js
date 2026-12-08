@@ -26,7 +26,20 @@ let blockElements = [];
 let pointerDrag = null;
 let savedProgress = { categoryId: null, indices: {}, solved: {}, positions: {} };
 
-const tileColors = ["turquoise", "yellow", "coral", "purple"];
+const tilePalette = [
+  { bg: "#39d4d6", ink: "#172b5e", edge: "#159fa3" },
+  { bg: "#ffd73e", ink: "#4b2751", edge: "#d6aa1b" },
+  { bg: "#ff8299", ink: "#48213e", edge: "#d65c75" },
+  { bg: "#9a4bdd", ink: "#ffffff", edge: "#6e2ea7" },
+  { bg: "#67bdff", ink: "#193d61", edge: "#388dcc" },
+  { bg: "#61d99a", ink: "#174b35", edge: "#32ad70" },
+  { bg: "#ff9e4b", ink: "#603311", edge: "#d9782b" },
+  { bg: "#647bf0", ink: "#ffffff", edge: "#465bc8" },
+  { bg: "#f06cad", ink: "#612345", edge: "#c54e8a" },
+  { bg: "#b7db58", ink: "#394d17", edge: "#91b43b" },
+  { bg: "#bb91f2", ink: "#40235f", edge: "#8d64c7" },
+  { bg: "#ff6f5d", ink: "#652419", edge: "#d64d3d" }
+];
 
 async function start() {
   try {
@@ -155,7 +168,11 @@ function createBlocks(shuffle, restoreSaved = true) {
   board.classList.add("has-blocks");
   blockElements = currentExercise.blocks.map((text, index) => {
     const block = document.createElement("div");
-    block.className = `word-block ${tileColors[index % tileColors.length]}`;
+    block.className = "word-block";
+    const colors = getTileColors(index, currentExercise.blocks.length);
+    block.style.setProperty("--tile-bg", colors.bg);
+    block.style.setProperty("--tile-ink", colors.ink);
+    block.style.setProperty("--tile-edge", colors.edge);
     block.textContent = text;
     block.dataset.word = text;
     block.dataset.index = String(index);
@@ -438,6 +455,16 @@ function reshuffle() {
 
 function sameWords(a, b) { return a.length === b.length && a.every((word, index) => word === b[index]); }
 function clamp(value, min, max) { return Math.min(Math.max(value, min), Math.max(min, max)); }
+
+function getTileColors(index, count) {
+  if (count <= tilePalette.length) return tilePalette[index];
+  const hue = (192 + (index * 360 / count)) % 360;
+  return {
+    bg: `hsl(${hue} 84% 73%)`,
+    ink: "#38204f",
+    edge: `hsl(${hue} 62% 54%)`
+  };
+}
 
 categorySelect.addEventListener("change", () => chooseCategory(categorySelect.value));
 checkButton.addEventListener("click", checkAnswer);
