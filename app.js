@@ -1,4 +1,5 @@
 const STORAGE_KEY = "ingles-com-blocos-custom-v1";
+const PROGRESS_KEY = "ingles-com-blocos-progress-v1";
 const categorySelect = document.querySelector("#category-select");
 const board = document.querySelector("#board");
 const promptText = document.querySelector("#exercise-prompt");
@@ -23,6 +24,7 @@ let currentExercise;
 let solved = false;
 let blockElements = [];
 let pointerDrag = null;
+let savedProgress = { categoryId: null, indices: {}, solved: {}, positions: {} };
 
 const tileColors = ["turquoise", "yellow", "coral", "purple"];
 
@@ -33,8 +35,12 @@ async function start() {
     const baseData = await response.json();
     data = mergeData(baseData, readCustomData());
     if (!data.categories?.length) throw new Error("O arquivo JSON não tem categorias.");
+    savedProgress = readProgress();
     renderCategories();
-    chooseCategory(data.categories[0].id);
+    const startCategory = data.categories.some(category => category.id === savedProgress.categoryId)
+      ? savedProgress.categoryId
+      : data.categories[0].id;
+    chooseCategory(startCategory, true);
   } catch (error) {
     loadError.hidden = false;
     loadError.textContent = `${error.message} Abra o app por um servidor (por exemplo, GitHub Pages) para o navegador carregar o JSON.`;
@@ -44,6 +50,21 @@ async function start() {
 function readCustomData() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); }
   catch { return null; }
+}
+
+function readProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
+    if (!saved || typeof saved !== "object") return { categoryId: null, indices: {}, solved: {}, positions: {} };
+    return {
+      categoryId: saved.categoryId || null,
+      indices: saved.indices && typeof saved.indices === "object" ? saved.indices : {},
+      solved: saved.solved && typeof saved.solved === "object" ? saved.solved : {},
+      positions: saved.positions && typeof saved.positions === "object" ? saved.positions : {}
+    };
+  } catch {
+    return { categoryId: null, indices: {}, solved: {}, positions: {} };
+  }
 }
 
 function mergeData(base, extra) {
@@ -84,9 +105,11 @@ function renderCategories() {
   });
 }
 
-function chooseCategory(categoryId) {
+function chooseCategory(categoryId, isRestore = false) {
+  if (!isRestore) saveProgress();
   currentCategory = data.categories.find(category => category.id === categoryId);
-  currentExerciseIndex = 0;
+  const savedIndex = Number(savedProgress.indices[categoryId] ?? 0);
+  currentExerciseIndex = Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < currentCategory.exercises.length ? savedIndex : 0;
   categorySelect.value = categoryId;
   renderExercise();
 }
@@ -103,14 +126,19 @@ function renderExercise() {
     showFeedback("incorrect", "Exercício incompleto", "Confira os campos blocks e answer deste exercício no JSON.");
     return;
   }
-  solved = false;
+  const key = getExerciseKey();
+  solved = Boolean(savedProgress.solved[key]);
   promptText.textContent = `Monte em inglês: “${currentExercise.prompt}”`;
   meaningText.textContent = currentExercise.translation || currentExercise.prompt;
-  audioButton.disabled = true;
-  nextButton.hidden = true;
-  checkButton.disabled = false;
-  checkButton.innerHTML = '<span aria-hidden="true">✓</span> Verificar frase';
-  showFeedback("neutral", "Monte a frase", "Arraste os blocos na lousa e toque em “Verificar frase”.");
+  if (solved) {
+    showSolvedState(false);
+  } else {
+    audioButton.disabled = true;
+    nextButton.hidden = true;
+    checkButton.disabled = false;
+    checkButton.innerHTML = '<span aria-hidden="true">✓</span> Verificar frase';
+    showFeedback("neutral", "Monte a frase", "Arraste os blocos na lousa e toque em “Verificar frase”.");
+  }
   updateProgress();
   createBlocks(true);
 }
@@ -121,7 +149,8 @@ function updateProgress() {
   progressFill.style.width = `${((currentExerciseIndex + 1) / total) * 100}%`;
 }
 
-function createBlocks(shuffle) {
+function createBlocks(shuffle, restoreSaved = true) {
+  const previousOrder = blockElements.length ? getOrderedBlockIndexes() : null;
   board.replaceChildren();
   board.classList.add("has-blocks");
   blockElements = currentExercise.blocks.map((text, index) => {
@@ -139,18 +168,35 @@ function createBlocks(shuffle) {
     return block;
   });
   // Let the browser measure each tile before assigning free positions.
-  requestAnimationFrame(() => positionBlocks(shuffle));
+  requestAnimationFrame(() => {
+    const savedPositions = restoreSaved ? savedProgress.positions[getExerciseKey()] : null;
+    if (Array.isArray(savedPositions) && savedPositions.length === blockElements.length && savedPositions.every(point => Number.isFinite(point.x) && Number.isFinite(point.y))) {
+      blockElements.forEach((block, index) => {
+        block.style.left = `${clamp(savedPositions[index].x, 3, board.clientWidth - block.offsetWidth - 3)}px`;
+        block.style.top = `${clamp(savedPositions[index].y, 3, board.clientHeight - block.offsetHeight - 3)}px`;
+      });
+    } else {
+      positionBlocks(shuffle, previousOrder);
+    }
+    if (solved) blockElements.forEach(element => {
+      element.style.cursor = "default";
+      element.setAttribute("aria-label", element.dataset.word);
+    });
+    saveProgress();
+  });
 }
 
-function positionBlocks(shuffle) {
+function positionBlocks(shuffle, previousOrder = null) {
   const w = board.clientWidth;
   const h = board.clientHeight;
   const order = blockElements.map((_, index) => index);
   if (shuffle) {
-    // Deterministic but varied starter order, avoiding a sentence that is already solved.
     for (let i = order.length - 1; i > 0; i--) {
-      const j = (i * 7 + currentExerciseIndex * 3 + 5) % (i + 1);
+      const j = Math.floor(Math.random() * (i + 1));
       [order[i], order[j]] = [order[j], order[i]];
+    }
+    if (previousOrder && order.length === previousOrder.length && order.every((index, place) => index === previousOrder[place])) {
+      order.push(order.shift());
     }
     if (sameWords(order.map(i => currentExercise.blocks[i]), currentExercise.answer)) order.reverse();
   }
@@ -180,7 +226,7 @@ function positionBlocks(shuffle) {
     let left = leftStart;
     lineBlocks.forEach((blockIndex, col) => {
       const block = blockElements[blockIndex];
-      const jitter = ((row * 11 + col * 7 + currentExerciseIndex * 5) % 9) - 4;
+      const jitter = Math.floor(Math.random() * 17) - 8;
       block.style.left = `${Math.max(4, Math.min(w - block.offsetWidth - 4, left))}px`;
       block.style.top = `${Math.max(4, Math.min(h - block.offsetHeight - 4, rowTop + (rowHeight - block.offsetHeight) / 2 + jitter))}px`;
       left += measured[col] + 9;
@@ -222,6 +268,7 @@ function onPointerUp(event) {
   element.classList.remove("dragging");
   element.removeEventListener("pointermove", onPointerMove);
   pointerDrag = null;
+  saveProgress();
 }
 
 function onBlockKeyDown(event) {
@@ -234,6 +281,7 @@ function onBlockKeyDown(event) {
   const [dx, dy] = moves[event.key];
   element.style.left = `${clamp(parseFloat(element.style.left) + dx, 3, board.clientWidth - element.offsetWidth - 3)}px`;
   element.style.top = `${clamp(parseFloat(element.style.top) + dy, 3, board.clientHeight - element.offsetHeight - 3)}px`;
+  saveProgress();
 }
 
 function getOrderedWords() {
@@ -256,17 +304,33 @@ function getOrderedWords() {
   return rows.sort((a, b) => a.center - b.center).flatMap(row => row.nodes.sort((a, b) => a.x - b.x).map(item => item.word));
 }
 
+function getOrderedBlockIndexes() {
+  const nodes = blockElements.map((element, index) => ({
+    index,
+    x: parseFloat(element.style.left) || 0,
+    y: parseFloat(element.style.top) || 0,
+    height: element.offsetHeight
+  })).sort((a, b) => a.y - b.y || a.x - b.x);
+  const rows = [];
+  for (const node of nodes) {
+    let row = rows.find(candidate => Math.abs(candidate.center - (node.y + node.height / 2)) < 42);
+    if (!row) {
+      row = { center: node.y + node.height / 2, nodes: [] };
+      rows.push(row);
+    }
+    row.nodes.push(node);
+    row.center = row.nodes.reduce((sum, item) => sum + item.y + item.height / 2, 0) / row.nodes.length;
+  }
+  return rows.sort((a, b) => a.center - b.center).flatMap(row => row.nodes.sort((a, b) => a.x - b.x).map(item => item.index));
+}
+
 function checkAnswer() {
   if (!currentExercise || solved) return;
   const attempt = getOrderedWords();
   if (sameWords(attempt, currentExercise.answer)) {
     solved = true;
-    showFeedback("correct", "Correto! Muito bem!", currentExercise.rule || "A frase está na ordem correta.");
-    audioButton.disabled = false;
-    nextButton.hidden = false;
-    checkButton.disabled = true;
-    checkButton.innerHTML = '<span aria-hidden="true">✓</span> Frase correta';
-    blockElements.forEach(element => { element.style.cursor = "default"; element.setAttribute("aria-label", element.dataset.word); });
+    showSolvedState(true);
+    saveProgress();
     launchConfetti();
   } else {
     const mismatch = attempt.findIndex((word, index) => word !== currentExercise.answer[index]);
@@ -283,6 +347,42 @@ function showFeedback(kind, title, message) {
   feedbackIcon.textContent = kind === "correct" ? "✓" : kind === "incorrect" ? "!" : "✦";
   feedbackTitle.textContent = title;
   feedbackMessage.textContent = message;
+}
+
+function showSolvedState(celebrate) {
+  showFeedback("correct", "Correto! Muito bem!", currentExercise.rule || "A frase está na ordem correta.");
+  audioButton.disabled = false;
+  nextButton.hidden = false;
+  checkButton.disabled = true;
+  checkButton.innerHTML = '<span aria-hidden="true">✓</span> Frase correta';
+  blockElements.forEach(element => {
+    element.style.cursor = "default";
+    element.setAttribute("aria-label", element.dataset.word);
+  });
+  if (celebrate) launchConfetti();
+}
+
+function getExerciseKey() {
+  return currentCategory && currentExercise ? `${currentCategory.id}:${currentExercise.id}` : "";
+}
+
+function saveProgress() {
+  if (!currentCategory || !currentExercise) return;
+  const key = getExerciseKey();
+  savedProgress.categoryId = currentCategory.id;
+  savedProgress.indices[currentCategory.id] = currentExerciseIndex;
+  savedProgress.solved[key] = solved;
+  if (blockElements.length) {
+    const points = blockElements.map(element => ({
+      x: parseFloat(element.style.left),
+      y: parseFloat(element.style.top)
+    }));
+    if (points.every(point => Number.isFinite(point.x) && Number.isFinite(point.y))) {
+      savedProgress.positions[key] = points;
+    }
+  }
+  try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(savedProgress)); }
+  catch { /* Progress saving is best-effort when browser storage is unavailable. */ }
 }
 
 function speakSentence() {
@@ -317,6 +417,7 @@ function launchConfetti() {
 
 function nextExercise() {
   if (!solved) return;
+  saveProgress();
   if (currentExerciseIndex + 1 < currentCategory.exercises.length) currentExerciseIndex++;
   else currentExerciseIndex = 0;
   renderExercise();
@@ -324,8 +425,14 @@ function nextExercise() {
 }
 
 function reshuffle() {
-  if (solved) return;
-  createBlocks(true);
+  solved = false;
+  delete savedProgress.solved[getExerciseKey()];
+  delete savedProgress.positions[getExerciseKey()];
+  audioButton.disabled = true;
+  nextButton.hidden = true;
+  checkButton.disabled = false;
+  checkButton.innerHTML = '<span aria-hidden="true">✓</span> Verificar frase';
+  createBlocks(true, false);
   showFeedback("neutral", "Blocos reorganizados", "Arraste cada bloco para montar a frase.");
 }
 
