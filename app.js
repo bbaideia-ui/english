@@ -1,0 +1,340 @@
+const STORAGE_KEY = "ingles-com-blocos-custom-v1";
+const categorySelect = document.querySelector("#category-select");
+const board = document.querySelector("#board");
+const promptText = document.querySelector("#exercise-prompt");
+const meaningText = document.querySelector("#meaning-text");
+const feedbackCard = document.querySelector("#feedback-card");
+const feedbackIcon = document.querySelector("#feedback-icon");
+const feedbackTitle = document.querySelector("#feedback-title");
+const feedbackMessage = document.querySelector("#feedback-message");
+const progressLabel = document.querySelector("#progress-label");
+const progressFill = document.querySelector("#progress-fill");
+const checkButton = document.querySelector("#check-button");
+const shuffleButton = document.querySelector("#shuffle-button");
+const audioButton = document.querySelector("#audio-button");
+const nextButton = document.querySelector("#next-button");
+const loadError = document.querySelector("#load-error");
+const confettiLayer = document.querySelector("#confetti-layer");
+
+let data;
+let currentCategory;
+let currentExerciseIndex = 0;
+let currentExercise;
+let solved = false;
+let blockElements = [];
+let pointerDrag = null;
+
+const tileColors = ["turquoise", "yellow", "coral", "purple"];
+
+async function start() {
+  try {
+    const response = await fetch("content.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Não foi possível carregar content.json.");
+    const baseData = await response.json();
+    data = mergeData(baseData, readCustomData());
+    if (!data.categories?.length) throw new Error("O arquivo JSON não tem categorias.");
+    renderCategories();
+    chooseCategory(data.categories[0].id);
+  } catch (error) {
+    loadError.hidden = false;
+    loadError.textContent = `${error.message} Abra o app por um servidor (por exemplo, GitHub Pages) para o navegador carregar o JSON.`;
+  }
+}
+
+function readCustomData() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); }
+  catch { return null; }
+}
+
+function mergeData(base, extra) {
+  const merged = structuredClone(base);
+  if (!extra || !Array.isArray(extra.categories)) return merged;
+  for (const addedCategory of extra.categories) {
+    if (!addedCategory || typeof addedCategory.id !== "string" || !Array.isArray(addedCategory.exercises)) continue;
+    let target = merged.categories.find(category => category.id === addedCategory.id);
+    if (!target) {
+      target = { ...addedCategory, exercises: [] };
+      merged.categories.push(target);
+    }
+    const known = new Set(target.exercises.map(exercise => exercise.id));
+    for (const exercise of addedCategory.exercises) {
+      if (exercise?.id && !known.has(exercise.id) && isValidExercise(exercise)) {
+        target.exercises.push(exercise);
+        known.add(exercise.id);
+      }
+    }
+  }
+  return merged;
+}
+
+function isValidExercise(exercise) {
+  return typeof exercise.prompt === "string" &&
+    Array.isArray(exercise.blocks) && exercise.blocks.length > 1 &&
+    Array.isArray(exercise.answer) && exercise.answer.length === exercise.blocks.length &&
+    exercise.answer.every(word => exercise.blocks.includes(word));
+}
+
+function renderCategories() {
+  categorySelect.replaceChildren();
+  data.categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category.id;
+    option.textContent = category.name;
+    categorySelect.append(option);
+  });
+}
+
+function chooseCategory(categoryId) {
+  currentCategory = data.categories.find(category => category.id === categoryId);
+  currentExerciseIndex = 0;
+  categorySelect.value = categoryId;
+  renderExercise();
+}
+
+function renderExercise() {
+  if (!currentCategory?.exercises?.length) {
+    promptText.textContent = "Esta categoria ainda não tem exercícios.";
+    meaningText.textContent = "Adicione exercícios ao arquivo JSON para começar.";
+    board.replaceChildren();
+    return;
+  }
+  currentExercise = currentCategory.exercises[currentExerciseIndex];
+  if (!isValidExercise(currentExercise)) {
+    showFeedback("incorrect", "Exercício incompleto", "Confira os campos blocks e answer deste exercício no JSON.");
+    return;
+  }
+  solved = false;
+  promptText.textContent = `Monte em inglês: “${currentExercise.prompt}”`;
+  meaningText.textContent = currentExercise.translation || currentExercise.prompt;
+  audioButton.disabled = true;
+  nextButton.hidden = true;
+  checkButton.disabled = false;
+  checkButton.innerHTML = '<span aria-hidden="true">✓</span> Verificar frase';
+  showFeedback("neutral", "Monte a frase", "Arraste os blocos na lousa e toque em “Verificar frase”.");
+  updateProgress();
+  createBlocks(true);
+}
+
+function updateProgress() {
+  const total = currentCategory.exercises.length;
+  progressLabel.textContent = `${currentExerciseIndex + 1} de ${total}`;
+  progressFill.style.width = `${((currentExerciseIndex + 1) / total) * 100}%`;
+}
+
+function createBlocks(shuffle) {
+  board.replaceChildren();
+  board.classList.add("has-blocks");
+  blockElements = currentExercise.blocks.map((text, index) => {
+    const block = document.createElement("div");
+    block.className = `word-block ${tileColors[index % tileColors.length]}`;
+    block.textContent = text;
+    block.dataset.word = text;
+    block.dataset.index = String(index);
+    block.setAttribute("role", "button");
+    block.setAttribute("aria-label", `${text}, arraste para organizar`);
+    block.tabIndex = 0;
+    block.addEventListener("pointerdown", onPointerDown);
+    block.addEventListener("keydown", onBlockKeyDown);
+    board.append(block);
+    return block;
+  });
+  // Let the browser measure each tile before assigning free positions.
+  requestAnimationFrame(() => positionBlocks(shuffle));
+}
+
+function positionBlocks(shuffle) {
+  const w = board.clientWidth;
+  const h = board.clientHeight;
+  const order = blockElements.map((_, index) => index);
+  if (shuffle) {
+    // Deterministic but varied starter order, avoiding a sentence that is already solved.
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = (i * 7 + currentExerciseIndex * 3 + 5) % (i + 1);
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    if (sameWords(order.map(i => currentExercise.blocks[i]), currentExercise.answer)) order.reverse();
+  }
+  const maxLineWidth = w - 20;
+  const lines = [];
+  let line = [];
+  let lineWidth = 0;
+  for (const blockIndex of order) {
+    const blockWidth = blockElements[blockIndex].offsetWidth;
+    const nextWidth = line.length ? lineWidth + 9 + blockWidth : blockWidth;
+    if (line.length && nextWidth > maxLineWidth) {
+      lines.push(line);
+      line = [];
+      lineWidth = 0;
+    }
+    line.push(blockIndex);
+    lineWidth += (line.length > 1 ? 9 : 0) + blockWidth;
+  }
+  if (line.length) lines.push(line);
+
+  const rowHeight = Math.max(54, Math.floor((h - 18) / Math.max(lines.length, 1)));
+  lines.forEach((lineBlocks, row) => {
+    const measured = lineBlocks.map(index => blockElements[index].offsetWidth);
+    const totalWidth = measured.reduce((sum, value) => sum + value, 0) + (lineBlocks.length - 1) * 9;
+    const leftStart = Math.max(8, (w - totalWidth) / 2);
+    const rowTop = Math.floor((h - lines.length * rowHeight) / 2) + row * rowHeight;
+    let left = leftStart;
+    lineBlocks.forEach((blockIndex, col) => {
+      const block = blockElements[blockIndex];
+      const jitter = ((row * 11 + col * 7 + currentExerciseIndex * 5) % 9) - 4;
+      block.style.left = `${Math.max(4, Math.min(w - block.offsetWidth - 4, left))}px`;
+      block.style.top = `${Math.max(4, Math.min(h - block.offsetHeight - 4, rowTop + (rowHeight - block.offsetHeight) / 2 + jitter))}px`;
+      left += measured[col] + 9;
+    });
+  });
+}
+
+function onPointerDown(event) {
+  if (solved || event.button > 0) return;
+  const element = event.currentTarget;
+  const boardRect = board.getBoundingClientRect();
+  const rect = element.getBoundingClientRect();
+  pointerDrag = {
+    element,
+    pointerId: event.pointerId,
+    offsetX: event.clientX - rect.left,
+    offsetY: event.clientY - rect.top,
+    boardRect
+  };
+  element.classList.add("dragging");
+  element.setPointerCapture(event.pointerId);
+  element.addEventListener("pointermove", onPointerMove);
+  element.addEventListener("pointerup", onPointerUp, { once: true });
+  element.addEventListener("pointercancel", onPointerUp, { once: true });
+  event.preventDefault();
+}
+
+function onPointerMove(event) {
+  if (!pointerDrag || event.pointerId !== pointerDrag.pointerId) return;
+  const { element, offsetX, offsetY, boardRect } = pointerDrag;
+  const x = event.clientX - boardRect.left - offsetX;
+  const y = event.clientY - boardRect.top - offsetY;
+  element.style.left = `${clamp(x, 3, board.clientWidth - element.offsetWidth - 3)}px`;
+  element.style.top = `${clamp(y, 3, board.clientHeight - element.offsetHeight - 3)}px`;
+}
+
+function onPointerUp(event) {
+  const element = event.currentTarget;
+  element.classList.remove("dragging");
+  element.removeEventListener("pointermove", onPointerMove);
+  pointerDrag = null;
+}
+
+function onBlockKeyDown(event) {
+  if (solved) return;
+  const element = event.currentTarget;
+  const step = event.shiftKey ? 24 : 12;
+  const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+  if (!moves[event.key]) return;
+  event.preventDefault();
+  const [dx, dy] = moves[event.key];
+  element.style.left = `${clamp(parseFloat(element.style.left) + dx, 3, board.clientWidth - element.offsetWidth - 3)}px`;
+  element.style.top = `${clamp(parseFloat(element.style.top) + dy, 3, board.clientHeight - element.offsetHeight - 3)}px`;
+}
+
+function getOrderedWords() {
+  const nodes = blockElements.map(element => ({
+    word: element.dataset.word,
+    x: parseFloat(element.style.left),
+    y: parseFloat(element.style.top),
+    height: element.offsetHeight
+  })).sort((a, b) => a.y - b.y || a.x - b.x);
+  const rows = [];
+  for (const node of nodes) {
+    let row = rows.find(candidate => Math.abs(candidate.center - (node.y + node.height / 2)) < 42);
+    if (!row) {
+      row = { center: node.y + node.height / 2, nodes: [] };
+      rows.push(row);
+    }
+    row.nodes.push(node);
+    row.center = row.nodes.reduce((sum, item) => sum + item.y + item.height / 2, 0) / row.nodes.length;
+  }
+  return rows.sort((a, b) => a.center - b.center).flatMap(row => row.nodes.sort((a, b) => a.x - b.x).map(item => item.word));
+}
+
+function checkAnswer() {
+  if (!currentExercise || solved) return;
+  const attempt = getOrderedWords();
+  if (sameWords(attempt, currentExercise.answer)) {
+    solved = true;
+    showFeedback("correct", "Correto! Muito bem!", currentExercise.rule || "A frase está na ordem correta.");
+    audioButton.disabled = false;
+    nextButton.hidden = false;
+    checkButton.disabled = true;
+    checkButton.innerHTML = '<span aria-hidden="true">✓</span> Frase correta';
+    blockElements.forEach(element => { element.style.cursor = "default"; element.setAttribute("aria-label", element.dataset.word); });
+    launchConfetti();
+  } else {
+    const mismatch = attempt.findIndex((word, index) => word !== currentExercise.answer[index]);
+    const expected = currentExercise.answer[mismatch] || "Confira a ordem dos blocos";
+    const misplaced = attempt[mismatch] || "";
+    showFeedback("incorrect", "Quase! Vamos ajustar.", `Na posição ${mismatch + 1}, deveria estar “${expected}”${misplaced ? `, não “${misplaced}”` : ""}. ${currentExercise.explanation || currentExercise.rule || "Reorganize os blocos e tente novamente."}`);
+    audioButton.disabled = true;
+    nextButton.hidden = true;
+  }
+}
+
+function showFeedback(kind, title, message) {
+  feedbackCard.className = `feedback-card ${kind}`;
+  feedbackIcon.textContent = kind === "correct" ? "✓" : kind === "incorrect" ? "!" : "✦";
+  feedbackTitle.textContent = title;
+  feedbackMessage.textContent = message;
+}
+
+function speakSentence() {
+  if (!solved || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(currentExercise.answer.join(" "));
+  utterance.lang = "en-US";
+  utterance.rate = 0.88;
+  window.speechSynthesis.speak(utterance);
+}
+
+function launchConfetti() {
+  confettiLayer.replaceChildren();
+  const colors = ["#ff2388", "#ffce25", "#36c9d2", "#8b43d3", "#36bf54", "#ff7d55"];
+  const count = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 12 : 48;
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement("i");
+    piece.className = "confetti-piece";
+    const angle = (Math.PI * 2 * i) / count + Math.random() * .25;
+    const distance = 90 + Math.random() * 230;
+    piece.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+    piece.style.setProperty("--dy", `${Math.sin(angle) * distance - 100}px`);
+    piece.style.setProperty("--rot", `${Math.random() * 900 - 450}deg`);
+    piece.style.setProperty("--w", `${6 + Math.random() * 7}px`);
+    piece.style.setProperty("--h", `${8 + Math.random() * 10}px`);
+    piece.style.setProperty("--c", colors[i % colors.length]);
+    piece.style.setProperty("--duration", `${1.2 + Math.random() * .65}s`);
+    confettiLayer.append(piece);
+  }
+  window.setTimeout(() => confettiLayer.replaceChildren(), 2200);
+}
+
+function nextExercise() {
+  if (!solved) return;
+  if (currentExerciseIndex + 1 < currentCategory.exercises.length) currentExerciseIndex++;
+  else currentExerciseIndex = 0;
+  renderExercise();
+  document.querySelector(".board-section").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function reshuffle() {
+  if (solved) return;
+  createBlocks(true);
+  showFeedback("neutral", "Blocos reorganizados", "Arraste cada bloco para montar a frase.");
+}
+
+function sameWords(a, b) { return a.length === b.length && a.every((word, index) => word === b[index]); }
+function clamp(value, min, max) { return Math.min(Math.max(value, min), Math.max(min, max)); }
+
+categorySelect.addEventListener("change", () => chooseCategory(categorySelect.value));
+checkButton.addEventListener("click", checkAnswer);
+shuffleButton.addEventListener("click", reshuffle);
+audioButton.addEventListener("click", speakSentence);
+nextButton.addEventListener("click", nextExercise);
+start();

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "basics",
+      "name": "Estruturas básicas",
+      "exercises": [
+        { "id": "b01", "prompt": "Eu estudo inglês.", "translation": "Eu estudo inglês.", "blocks": ["English.", "I", "study"], "answer": ["I", "study", "English."], "rule": "Na frase afirmativa simples, a ordem mais comum é sujeito + verbo + complemento.", "explanation": "Comece com quem faz a ação (“I”), depois use o verbo (“study”) e finalize com o complemento (“English”)." },
+        { "id": "b02", "prompt": "Ela está estudando agora.", "translation": "Ela está estudando agora.", "blocks": ["now.", "studying", "She", "is"], "answer": ["She", "is", "studying", "now."], "rule": "No presente contínuo, usamos sujeito + am/is/are + verbo com -ing.", "explanation": "Com “she”, usamos “is”. O verbo principal recebe -ing: “is studying”." },
+        { "id": "b03", "prompt": "Nós somos amigos.", "translation": "Nós somos amigos.", "blocks": ["friends.", "are", "We"], "answer": ["We", "are", "friends."], "rule": "Com o verbo to be, a frase afirmativa segue sujeito + am/is/are + complemento.", "explanation": "“We” combina com “are”. O complemento “friends” vem depois do verbo." },
+        { "id": "b04", "prompt": "Ele gosta de música.", "translation": "Ele gosta de música.", "blocks": ["music.", "likes", "He"], "answer": ["He", "likes", "music."], "rule": "No presente simples, he/she/it geralmente acrescenta -s ao verbo.", "explanation": "Com “he”, usamos “likes”, e o complemento “music” vem depois." },
+        { "id": "b05", "prompt": "Eu estou feliz hoje.", "translation": "Eu estou feliz hoje.", "blocks": ["happy", "I", "today.", "am"], "answer": ["I", "am", "happy", "today."], "rule": "A frase com to be segue sujeito + verbo + característica ou informação.", "explanation": "Use “I am” antes da característica “happy”. “Today” pode vir no final." }
+      ]
+    },
+    {
+      "id": "everyday",
+      "name": "Dia a dia",
+      "exercises": [
+        { "id": "d01", "prompt": "Eu preciso de ajuda.", "translation": "Eu preciso de ajuda.", "blocks": ["help.", "need", "I"], "answer": ["I", "need", "help."], "rule": "Na afirmativa simples, o verbo vem depois do sujeito e antes do complemento.", "explanation": "A ordem é “I” (quem), “need” (ação) e “help” (o que preciso)." },
+        { "id": "d02", "prompt": "Ela trabalha em casa.", "translation": "Ela trabalha em casa.", "blocks": ["at home.", "works", "She"], "answer": ["She", "works", "at home."], "rule": "Use sujeito + verbo + informação de lugar.", "explanation": "A frase começa com “She”, depois “works”; o lugar “at home” fica no final." },
+        { "id": "d03", "prompt": "Nós vamos para casa agora.", "translation": "Nós vamos para casa agora.", "blocks": ["home", "We", "now.", "are going"], "answer": ["We", "are going", "home", "now."], "rule": "“Go home” normalmente não usa “to” antes de “home”.", "explanation": "Diga “are going home”. Nesse uso, não colocamos “to” antes de “home”." },
+        { "id": "d04", "prompt": "Por favor, espere por mim.", "translation": "Por favor, espere por mim.", "blocks": ["for me.", "Please,", "wait"], "answer": ["Please,", "wait", "for me."], "rule": "Em um pedido, “please” pode vir no início; “wait for” significa esperar por.", "explanation": "Comece com “Please”, use “wait” e complete com “for me”." },
+        { "id": "d05", "prompt": "Eu vou ligar para você mais tarde.", "translation": "Eu vou ligar para você mais tarde.", "blocks": ["you", "I", "later.", "will call"], "answer": ["I", "will call", "you", "later."], "rule": "Com will, usamos sujeito + will + verbo base + complemento.", "explanation": "Depois de “will”, o verbo fica na forma base: “will call”. “You” é o complemento." }
+      ]
+    },
+    {
+      "id": "questions",
+      "name": "Perguntas",
+      "exercises": [
+        { "id": "q01", "prompt": "Você fala inglês?", "translation": "Você fala inglês?", "blocks": ["English?", "Do", "speak", "you"], "answer": ["Do", "you", "speak", "English?"], "rule": "No presente simples, muitas perguntas começam com do/does + sujeito + verbo base.", "explanation": "Comece com “Do”, coloque o sujeito “you” e use “speak” sem -s." },
+        { "id": "q02", "prompt": "Onde ela mora?", "translation": "Onde ela mora?", "blocks": ["does", "Where", "live?", "she"], "answer": ["Where", "does", "she", "live?"], "rule": "Pergunta com palavra interrogativa: palavra + does + sujeito + verbo base.", "explanation": "Depois de “does”, use “live” sem -s. O “s” já está em “does”." },
+        { "id": "q03", "prompt": "Você está pronto?", "translation": "Você está pronto?", "blocks": ["you", "Are", "ready?"], "answer": ["Are", "you", "ready?"], "rule": "Em perguntas com to be, o verbo vem antes do sujeito.", "explanation": "Inverta “you are”: a pergunta fica “Are you…?”" },
+        { "id": "q04", "prompt": "O que você está fazendo?", "translation": "O que você está fazendo?", "blocks": ["doing?", "are", "What", "you"], "answer": ["What", "are", "you", "doing?"], "rule": "No presente contínuo interrogativo: palavra interrogativa + am/is/are + sujeito + verbo-ing.", "explanation": "Use “What are you” antes do verbo com -ing: “doing”." },
+        { "id": "q05", "prompt": "Quando o ônibus chega?", "translation": "Quando o ônibus chega?", "blocks": ["the bus", "When", "arrive?", "does"], "answer": ["When", "does", "the bus", "arrive?"], "rule": "Com he/she/it, perguntas no presente simples usam does + sujeito + verbo base.", "explanation": "Use “does” antes do sujeito. Depois, deixe “arrive” sem -s." }
+      ]
+    },
+    {
+      "id": "negative",
+      "name": "Frases negativas",
+      "exercises": [
+        { "id": "n01", "prompt": "Eu não entendo.", "translation": "Eu não entendo.", "blocks": ["understand.", "I", "don't"], "answer": ["I", "don't", "understand."], "rule": "No presente simples negativo: sujeito + don't/doesn't + verbo base.", "explanation": "Depois de “don't”, use o verbo base “understand”." },
+        { "id": "n02", "prompt": "Ela não gosta de café.", "translation": "Ela não gosta de café.", "blocks": ["coffee.", "doesn't", "She", "like"], "answer": ["She", "doesn't", "like", "coffee."], "rule": "Com she/he/it, usamos doesn't + verbo base, sem -s no verbo principal.", "explanation": "O “s” está em “doesn't”; por isso, use “like”, não “likes”." },
+        { "id": "n03", "prompt": "Nós não estamos cansados.", "translation": "Nós não estamos cansados.", "blocks": ["tired.", "We", "not", "are"], "answer": ["We", "are", "not", "tired."], "rule": "Para negar com to be: sujeito + am/is/are + not + complemento.", "explanation": "Coloque “not” depois do verbo to be: “are not”." },
+        { "id": "n04", "prompt": "Ele não está trabalhando hoje.", "translation": "Ele não está trabalhando hoje.", "blocks": ["today.", "working", "isn't", "He"], "answer": ["He", "isn't", "working", "today."], "rule": "No presente contínuo negativo: sujeito + isn't/aren't + verbo-ing.", "explanation": "Use “isn't” depois de “He” e mantenha o verbo com -ing: “working”." },
+        { "id": "n05", "prompt": "Eu nunca acordo cedo.", "translation": "Eu nunca acordo cedo.", "blocks": ["early.", "wake up", "I", "never"], "answer": ["I", "never", "wake up", "early."], "rule": "Advérbios de frequência como never geralmente vêm antes do verbo principal.", "explanation": "Coloque “never” antes de “wake up”: “I never wake up…”." }
+      ]
+    }
+  ]
+}

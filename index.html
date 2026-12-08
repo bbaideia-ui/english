@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d50072">
+  <meta name="description" content="Aprenda inglês montando frases com blocos que você arrasta com o dedo ou com o mouse.">
+  <title>Inglês com Blocos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-row">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <h1>Inglês com Blocos</h1>
+      </div>
+      <div class="category-row">
+        <label class="category-select-wrap" for="category-select">
+          <span aria-hidden="true">▱</span>
+          <select id="category-select" aria-label="Escolher categoria"></select>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </label>
+        <div class="progress" aria-live="polite">
+          <span id="progress-label">1 de 1</span>
+          <span class="progress-track"><span id="progress-fill"></span></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="board-section" aria-labelledby="board-title">
+      <div class="section-heading">
+        <span class="sparkle" aria-hidden="true">✦</span>
+        <h2 id="board-title">Monte a frase</h2>
+        <span class="sparkle" aria-hidden="true">✦</span>
+      </div>
+      <p class="board-instruction" id="exercise-prompt">Arraste os blocos para formar a frase em inglês.</p>
+      <div class="board" id="board" aria-label="Lousa para organizar os blocos da frase">
+        <div class="board-hint" id="board-hint" aria-hidden="true">Arraste e organize<br>da esquerda para a direita</div>
+      </div>
+      <div class="board-footer">
+        <span class="book-stack" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="board-tip">Organize da esquerda para a direita; se usar mais linhas, de cima para baixo.</span>
+        <span class="us-flag" role="img" aria-label="Bandeira dos Estados Unidos">🇺🇸</span>
+      </div>
+      <div class="board-actions">
+        <button class="check-button" id="check-button" type="button"><span aria-hidden="true">✓</span> Verificar frase</button>
+        <button class="shuffle-button" id="shuffle-button" type="button" aria-label="Embaralhar blocos" title="Embaralhar blocos">↻</button>
+      </div>
+    </section>
+
+    <section class="result-section" aria-label="Significado e resposta">
+      <div class="meaning-card">
+        <h2><span aria-hidden="true">📖</span> Significado</h2>
+        <p class="meaning-text" id="meaning-text">Carregando exercício…</p>
+      </div>
+      <div class="feedback-card" id="feedback-card" aria-live="polite" aria-atomic="true">
+        <span class="feedback-icon" id="feedback-icon" aria-hidden="true">✦</span>
+        <div>
+          <strong id="feedback-title">Monte a frase</strong>
+          <p id="feedback-message">Organize os blocos na lousa e toque em “Verificar frase”.</p>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="audio-button" id="audio-button" type="button" disabled><span aria-hidden="true">🔊</span> Ouvir frase</button>
+        <button class="next-button" id="next-button" type="button" hidden>Próxima frase <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="load-error" id="load-error" hidden></p>
+    </section>
+    <footer class="app-footer">Pratique um bloco de cada vez ✨</footer>
+  </main>
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
