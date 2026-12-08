@@ -6,20 +6,19 @@
   <meta name="theme-color" content="#d50072">
   <meta name="description" content="Aprenda inglês montando frases com blocos que você arrasta com o dedo ou com o mouse.">
   <title>Inglês com Blocos</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
       <span class="header-accent header-accent-burgundy" aria-hidden="true"></span>
       <div class="brand-row">
-        <span class="back-button" aria-hidden="true">←</span>
         <h1>Inglês com Blocos</h1>
         <span class="rays brand-rays" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
       <div class="category-row">
         <label class="category-select-wrap" for="category-select">
-          <svg class="category-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 12 6-12 6L4 9l12-6Z M4 15l12 6 12-6M4 21l12 6 12-6"/></svg>
+          <svg class="category-icon" viewBox="0 0 32 32" fill="none" stroke="#551674" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 12 6-12 6L4 9l12-6Z M4 15l12 6 12-6M4 21l12 6 12-6"/></svg>
           <select id="category-select" aria-label="Escolher categoria"></select>
           <span class="chevron" aria-hidden="true">⌄</span>
         </label>
@@ -28,7 +27,7 @@
           <span class="progress-track"><span id="progress-fill"></span></span>
         </div>
       </div>
-      <svg class="header-wave" viewBox="0 0 800 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 C100 38 155 24 230 17 C315 9 357 32 440 28 C520 24 550 8 635 14 C705 19 754 41 800 31 L800 70 L0 70Z"/></svg>
+      <svg class="header-wave" viewBox="0 0 800 70" preserveAspectRatio="none" fill="#f0e2ff" aria-hidden="true"><path fill="#f0e2ff" d="M0 26 C100 38 155 24 230 17 C315 9 357 32 440 28 C520 24 550 8 635 14 C705 19 754 41 800 31 L800 70 L0 70Z"/></svg>
     </header>
 
     <section class="board-section" aria-labelledby="board-title">
@@ -42,20 +41,33 @@
         <div class="board-hint" id="board-hint" aria-hidden="true">Arraste e organize<br>da esquerda para a direita</div>
       </div>
       <div class="board-footer">
-        <svg class="book-stack" viewBox="0 0 112 95" aria-hidden="true">
+        <svg class="book-stack" width="90" height="76" viewBox="0 0 120 100" aria-hidden="true">
           <defs>
-            <linearGradient id="bookPurple" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c447ef"/><stop offset="1" stop-color="#7622bd"/></linearGradient>
-            <linearGradient id="bookTeal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#40e2d9"/><stop offset="1" stop-color="#0ba3ad"/></linearGradient>
-            <linearGradient id="bookPink" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff8cc9"/><stop offset="1" stop-color="#e4459b"/></linearGradient>
-            <filter id="bookShadow" x="-20%" y="-30%" width="150%" height="170%"><feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#4b2168" flood-opacity=".28"/></filter>
+            <linearGradient id="bookPurple" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d065f0"/><stop offset=".55" stop-color="#a638d5"/><stop offset="1" stop-color="#7622bd"/></linearGradient>
+            <linearGradient id="bookTeal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#55eee0"/><stop offset=".55" stop-color="#23c9ca"/><stop offset="1" stop-color="#078e9a"/></linearGradient>
+            <linearGradient id="bookGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff079"/><stop offset="1" stop-color="#e4bb25"/></linearGradient>
+            <linearGradient id="bookPages" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fffdf0"/><stop offset="1" stop-color="#e9dfc8"/></linearGradient>
+            <filter id="bookShadow" x="-25%" y="-30%" width="160%" height="180%"><feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#4b2168" flood-opacity=".28"/></filter>
           </defs>
-          <g filter="url(#bookShadow)" stroke-linejoin="round">
-            <path d="m8 63 67-14 29 12-69 16Z" fill="#f3d94e" stroke="#fff" stroke-width="2"/><path d="m35 77 69-16-1 13-67 16Z" fill="#f8edc9" stroke="#d7c789"/><path d="M8 63 35 77l1 13L9 76Z" fill="#d1b62c"/><path d="m10 59 66-15 28 13-69 16Z" fill="url(#bookTeal)" stroke="#fff" stroke-width="2"/><path d="m35 73 69-16-1 13-67 15Z" fill="#f6efda" stroke="#d8d0bc"/><path d="M10 59 35 73l1 12L10 72Z" fill="#078c9a"/>
-            <path d="m10 42 64-14 30 12-67 16Z" fill="url(#bookPurple)" stroke="#fff" stroke-width="2"/><path d="m37 56 67-16-1 13-64 15Z" fill="#f7edda" stroke="#d7c7ad"/><path d="M10 42 37 56l2 12-28-14Z" fill="#6522a2"/><path d="m10 42 64-14 30 12-67 16Z" fill="url(#bookPurple)" stroke="#fff" stroke-width="2"/><path d="m10 40 8 4v16l-8-4Z" fill="#5e1c94"/><path d="m42 68 9-2 2 17-9 4Z" fill="#ed1687"/>
+          <g filter="url(#bookShadow)" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M13 66 Q11 63 16 61 L81 45 Q86 44 91 47 L111 57 Q115 60 110 63 L46 80 Q40 82 36 79Z" fill="url(#bookGold)" stroke="#fff" stroke-width="2"/>
+            <path d="M36 79 110 62 Q113 61 112 65 L110 76 Q109 79 104 80 L44 96 Q39 97 37 93Z" fill="url(#bookPages)" stroke="#d8cba7"/>
+            <path d="M13 66 36 79 37 93 Q36 96 32 94 L13 82Z" fill="#c5a61d"/>
+            <path d="M44 84 104 68 M44 89 103 73" fill="none" stroke="#d2c5a8" stroke-width="1"/>
+            <path d="M10 53 Q8 50 13 48 L77 32 Q82 31 87 34 L108 44 Q112 47 107 50 L43 67 Q37 69 33 66Z" fill="url(#bookTeal)" stroke="#fff" stroke-width="2"/>
+            <path d="M33 66 107 49 Q110 48 109 52 L107 64 Q106 67 101 68 L42 83 Q37 84 34 81Z" fill="url(#bookPages)" stroke="#d0c8b9"/>
+            <path d="M10 53 33 66 34 81 Q33 84 29 82 L10 70Z" fill="#078e9a"/>
+            <path d="M42 71 101 56 M42 76 100 61" fill="none" stroke="#d2c5a8" stroke-width="1"/>
+            <path d="M12 39 Q10 36 15 34 L77 19 Q82 18 87 21 L107 31 Q111 34 106 37 L45 54 Q39 56 35 53Z" fill="url(#bookPurple)" stroke="#fff" stroke-width="2"/>
+            <path d="M35 53 106 36 Q109 35 108 39 L106 50 Q105 53 100 54 L44 69 Q39 70 36 67Z" fill="url(#bookPages)" stroke="#d5c4e1"/>
+            <path d="M12 39 35 53 36 67 Q35 70 31 68 L12 56Z" fill="#6823a4"/>
+            <path d="M44 57 100 43 M44 62 99 48" fill="none" stroke="#d2c5a8" stroke-width="1"/>
+            <path d="m42 68 8-2 2 17-8 3Z" fill="#ef1685"/><path d="m42 68 8-2-2 4-8 2Z" fill="#ff70bc"/>
+            <path d="M18 38 75 24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
           </g>
         </svg>
         <div class="board-tip-wrap">
-          <svg class="drag-arrow" viewBox="0 0 100 34" aria-hidden="true"><path d="M8 12c25 25 57 24 79-3M73 5l14 4 1 13"/></svg>
+          <svg class="drag-arrow" viewBox="0 0 100 34" fill="none" stroke="#8b31bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12c25 25 57 24 79-3M73 5l14 4 1 13"/></svg>
           <span class="board-tip">Arraste os blocos para reorganizar a frase, se precisar.</span>
         </div>
         <span class="us-flag" role="img" aria-label="Bandeira dos Estados Unidos">🇺🇸</span>
@@ -66,12 +78,12 @@
         <button class="shuffle-button" id="shuffle-button" type="button" aria-label="Embaralhar blocos ou tentar novamente" title="Embaralhar blocos ou tentar novamente">↻</button>
         <span class="rays button-rays button-rays-right" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
-      <svg class="board-wave" viewBox="0 0 800 78" preserveAspectRatio="none" aria-hidden="true"><path class="wave-shadow" d="M0 25 C104 12 155 28 247 20 C346 12 397 2 489 17 C593 34 667 9 800 18 L800 78 L0 78Z"/><path class="wave-white" d="M0 35 C98 24 153 40 244 30 C346 19 399 10 491 26 C591 43 668 19 800 27 L800 78 L0 78Z"/></svg>
+      <svg class="board-wave" viewBox="0 0 800 78" preserveAspectRatio="none" aria-hidden="true"><path class="wave-shadow" fill="#c7a7ec" fill-opacity=".7" d="M0 25 C104 12 155 28 247 20 C346 12 397 2 489 17 C593 34 667 9 800 18 L800 78 L0 78Z"/><path class="wave-white" fill="#fff" d="M0 35 C98 24 153 40 244 30 C346 19 399 10 491 26 C591 43 668 19 800 27 L800 78 L0 78Z"/></svg>
     </section>
 
     <section class="result-section" aria-label="Significado e resposta">
       <div class="meaning-card">
-        <h2><svg viewBox="0 0 48 42" aria-hidden="true"><path d="M4 8c8-4 15-2 20 2v27C18 32 11 31 4 35V8Zm40 0c-8-4-15-2-20 2v27c6-5 13-6 20-2V8Z"/><path d="M9 13c4-1 8 0 11 2M9 19c4-1 8 0 11 2m19-8c-4-1-8 0-11 2m11 4c-4-1-8 0-11 2"/></svg> Significado</h2>
+        <h2><svg viewBox="0 0 48 42" fill="#fff7d7" stroke="#571b7e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8c8-4 15-2 20 2v27C18 32 11 31 4 35V8Zm40 0c-8-4-15-2-20 2v27c6-5 13-6 20-2V8Z"/><path d="M9 13c4-1 8 0 11 2M9 19c4-1 8 0 11 2m19-8c-4-1-8 0-11 2m11 4c-4-1-8 0-11 2"/></svg> Significado</h2>
         <p class="meaning-text" id="meaning-text">Carregando exercício…</p>
       </div>
       <div class="feedback-card" id="feedback-card" aria-live="polite" aria-atomic="true">
@@ -96,6 +108,6 @@
     </footer>
   </main>
   <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=6" defer></script>
 </body>
 </html>
