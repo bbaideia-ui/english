@@ -6,18 +6,19 @@
   <meta name="theme-color" content="#d50072">
   <meta name="description" content="Aprenda inglês montando frases com blocos que você arrasta com o dedo ou com o mouse.">
   <title>Inglês com Blocos</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
+      <span class="header-accent header-accent-burgundy" aria-hidden="true"></span>
       <div class="brand-row">
-        <span class="brand-mark" aria-hidden="true">✦</span>
         <h1>Inglês com Blocos</h1>
+        <span class="rays brand-rays" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
       <div class="category-row">
         <label class="category-select-wrap" for="category-select">
-          <span aria-hidden="true">▱</span>
+          <svg class="category-icon" viewBox="0 0 32 32" fill="none" stroke="#551674" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 12 6-12 6L4 9l12-6Z M4 15l12 6 12-6M4 21l12 6 12-6"/></svg>
           <select id="category-select" aria-label="Escolher categoria"></select>
           <span class="chevron" aria-hidden="true">⌄</span>
         </label>
@@ -26,32 +27,39 @@
           <span class="progress-track"><span id="progress-fill"></span></span>
         </div>
       </div>
+      <svg class="header-wave" viewBox="0 0 800 70" preserveAspectRatio="none" fill="#f0e2ff" aria-hidden="true"><path fill="#f0e2ff" d="M0 26 C100 38 155 24 230 17 C315 9 357 32 440 28 C520 24 550 8 635 14 C705 19 754 41 800 31 L800 70 L0 70Z"/></svg>
     </header>
 
     <section class="board-section" aria-labelledby="board-title">
       <div class="section-heading">
-        <span class="sparkle" aria-hidden="true">✦</span>
+        <span class="rays heading-rays" aria-hidden="true"><i></i><i></i><i></i></span>
         <h2 id="board-title">Monte a frase</h2>
-        <span class="sparkle" aria-hidden="true">✦</span>
+        <span class="sparkle heading-sparkle" aria-hidden="true">✦</span>
       </div>
       <p class="board-instruction" id="exercise-prompt">Arraste os blocos para formar a frase em inglês.</p>
       <div class="board" id="board" aria-label="Lousa para organizar os blocos da frase">
         <div class="board-hint" id="board-hint" aria-hidden="true">Arraste e organize<br>da esquerda para a direita</div>
-      </div>
-      <div class="board-footer">
-        <span class="book-stack" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="board-tip">Organize da esquerda para a direita; se usar mais linhas, de cima para baixo.</span>
-        <span class="us-flag" role="img" aria-label="Bandeira dos Estados Unidos">🇺🇸</span>
+        <div class="board-decorations" aria-hidden="true">
+          <img class="book-stack" src="books-stack.png?v=9" alt="" width="112" height="76">
+          <div class="board-tip-wrap">
+            <svg class="drag-arrow" viewBox="0 0 100 34" fill="none" stroke="#8b31bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12c25 25 57 24 79-3M73 5l14 4 1 13"/></svg>
+            <span class="board-tip">Arraste os blocos para reorganizar a frase, se precisar.</span>
+          </div>
+          <span class="us-flag" role="img" aria-label="Bandeira dos Estados Unidos">🇺🇸</span>
+        </div>
       </div>
       <div class="board-actions">
+        <span class="rays button-rays button-rays-left" aria-hidden="true"><i></i><i></i><i></i></span>
         <button class="check-button" id="check-button" type="button"><span aria-hidden="true">✓</span> Verificar frase</button>
-        <button class="shuffle-button" id="shuffle-button" type="button" aria-label="Embaralhar blocos" title="Embaralhar blocos">↻</button>
+        <button class="shuffle-button" id="shuffle-button" type="button" aria-label="Embaralhar blocos ou tentar novamente" title="Embaralhar blocos ou tentar novamente">↻</button>
+        <span class="rays button-rays button-rays-right" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
+      <svg class="board-wave" viewBox="0 0 800 78" preserveAspectRatio="none" aria-hidden="true"><path class="wave-shadow" fill="#c7a7ec" fill-opacity=".7" d="M0 25 C104 12 155 28 247 20 C346 12 397 2 489 17 C593 34 667 9 800 18 L800 78 L0 78Z"/><path class="wave-white" fill="#fff" d="M0 35 C98 24 153 40 244 30 C346 19 399 10 491 26 C591 43 668 19 800 27 L800 78 L0 78Z"/></svg>
     </section>
 
     <section class="result-section" aria-label="Significado e resposta">
       <div class="meaning-card">
-        <h2><span aria-hidden="true">📖</span> Significado</h2>
+        <h2><svg viewBox="0 0 48 42" fill="#fff7d7" stroke="#571b7e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8c8-4 15-2 20 2v27C18 32 11 31 4 35V8Zm40 0c-8-4-15-2-20 2v27c6-5 13-6 20-2V8Z"/><path d="M9 13c4-1 8 0 11 2M9 19c4-1 8 0 11 2m19-8c-4-1-8 0-11 2m11 4c-4-1-8 0-11 2"/></svg> Significado</h2>
         <p class="meaning-text" id="meaning-text">Carregando exercício…</p>
       </div>
       <div class="feedback-card" id="feedback-card" aria-live="polite" aria-atomic="true">
@@ -60,16 +68,22 @@
           <strong id="feedback-title">Monte a frase</strong>
           <p id="feedback-message">Organize os blocos na lousa e toque em “Verificar frase”.</p>
         </div>
+        <span class="feedback-confetti feedback-confetti-left" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="feedback-confetti feedback-confetti-right" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
       <div class="result-actions">
+        <span class="rays audio-rays audio-rays-left" aria-hidden="true"><i></i><i></i><i></i></span>
         <button class="audio-button" id="audio-button" type="button" disabled><span aria-hidden="true">🔊</span> Ouvir frase</button>
         <button class="next-button" id="next-button" type="button" hidden>Próxima frase <span aria-hidden="true">→</span></button>
+        <span class="rays audio-rays audio-rays-right" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
       <p class="load-error" id="load-error" hidden></p>
     </section>
-    <footer class="app-footer">Pratique um bloco de cada vez ✨</footer>
+    <footer class="app-footer" aria-label="Rodapé decorativo">
+      <svg viewBox="0 0 800 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#e50b79" d="M0 34 C54 14 83 17 132 70H0Z"/><path fill="#7433bd" d="M0 45 C136 15 233 48 363 49 C501 50 616 19 800 38V70H0Z"/><path fill="#20d6ce" d="M800 26 C746 22 712 35 674 70H800Z"/><path fill="#ad33d0" d="M514 56 C604 42 672 39 739 50L710 70H493Z"/></svg>
+    </footer>
   </main>
   <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=9" defer></script>
 </body>
 </html>

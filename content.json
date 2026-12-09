@@ -2,47 +2,1436 @@
   "version": 1,
   "categories": [
     {
-      "id": "basics",
-      "name": "Estruturas básicas",
+      "id": "sequence",
+      "name": "Sequência",
       "exercises": [
-        { "id": "b01", "prompt": "Eu estudo inglês.", "translation": "Eu estudo inglês.", "blocks": ["English.", "I", "study"], "answer": ["I", "study", "English."], "rule": "Na frase afirmativa simples, a ordem mais comum é sujeito + verbo + complemento.", "explanation": "Comece com quem faz a ação (“I”), depois use o verbo (“study”) e finalize com o complemento (“English”)." },
-        { "id": "b02", "prompt": "Ela está estudando agora.", "translation": "Ela está estudando agora.", "blocks": ["now.", "studying", "She", "is"], "answer": ["She", "is", "studying", "now."], "rule": "No presente contínuo, usamos sujeito + am/is/are + verbo com -ing.", "explanation": "Com “she”, usamos “is”. O verbo principal recebe -ing: “is studying”." },
-        { "id": "b03", "prompt": "Nós somos amigos.", "translation": "Nós somos amigos.", "blocks": ["friends.", "are", "We"], "answer": ["We", "are", "friends."], "rule": "Com o verbo to be, a frase afirmativa segue sujeito + am/is/are + complemento.", "explanation": "“We” combina com “are”. O complemento “friends” vem depois do verbo." },
-        { "id": "b04", "prompt": "Ele gosta de música.", "translation": "Ele gosta de música.", "blocks": ["music.", "likes", "He"], "answer": ["He", "likes", "music."], "rule": "No presente simples, he/she/it geralmente acrescenta -s ao verbo.", "explanation": "Com “he”, usamos “likes”, e o complemento “music” vem depois." },
-        { "id": "b05", "prompt": "Eu estou feliz hoje.", "translation": "Eu estou feliz hoje.", "blocks": ["happy", "I", "today.", "am"], "answer": ["I", "am", "happy", "today."], "rule": "A frase com to be segue sujeito + verbo + característica ou informação.", "explanation": "Use “I am” antes da característica “happy”. “Today” pode vir no final." }
+        {
+          "id": "then-pattern-1-example-1",
+          "prompt": "Vou comer, depois vou sair.",
+          "translation": "Vou comer, depois vou sair.",
+          "blocks": [
+            "I’ll",
+            "eat,",
+            "then",
+            "I’ll",
+            "leave."
+          ],
+          "answer": [
+            "I’ll",
+            "eat,",
+            "then",
+            "I’ll",
+            "leave."
+          ],
+          "rule": "primeira ação + then + próxima ação",
+          "explanation": "Padrão desta frase: primeira ação + then + próxima ação. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "as-soon-as-pattern-1-example-1",
+          "prompt": "Me avise assim que descobrir.",
+          "translation": "Me avise assim que descobrir.",
+          "blocks": [
+            "Let",
+            "me",
+            "know",
+            "as",
+            "soon",
+            "as",
+            "you",
+            "find",
+            "out."
+          ],
+          "answer": [
+            "Let",
+            "me",
+            "know",
+            "as",
+            "soon",
+            "as",
+            "you",
+            "find",
+            "out."
+          ],
+          "rule": "ação + as soon as + evento que vem imediatamente antes",
+          "explanation": "Padrão desta frase: ação + as soon as + evento que vem imediatamente antes. Organize os blocos para manter essa estrutura."
+        }
       ]
     },
     {
-      "id": "everyday",
-      "name": "Dia a dia",
+      "id": "reason",
+      "name": "Motivo",
       "exercises": [
-        { "id": "d01", "prompt": "Eu preciso de ajuda.", "translation": "Eu preciso de ajuda.", "blocks": ["help.", "need", "I"], "answer": ["I", "need", "help."], "rule": "Na afirmativa simples, o verbo vem depois do sujeito e antes do complemento.", "explanation": "A ordem é “I” (quem), “need” (ação) e “help” (o que preciso)." },
-        { "id": "d02", "prompt": "Ela trabalha em casa.", "translation": "Ela trabalha em casa.", "blocks": ["at home.", "works", "She"], "answer": ["She", "works", "at home."], "rule": "Use sujeito + verbo + informação de lugar.", "explanation": "A frase começa com “She”, depois “works”; o lugar “at home” fica no final." },
-        { "id": "d03", "prompt": "Nós vamos para casa agora.", "translation": "Nós vamos para casa agora.", "blocks": ["home", "We", "now.", "are going"], "answer": ["We", "are going", "home", "now."], "rule": "“Go home” normalmente não usa “to” antes de “home”.", "explanation": "Diga “are going home”. Nesse uso, não colocamos “to” antes de “home”." },
-        { "id": "d04", "prompt": "Por favor, espere por mim.", "translation": "Por favor, espere por mim.", "blocks": ["for me.", "Please,", "wait"], "answer": ["Please,", "wait", "for me."], "rule": "Em um pedido, “please” pode vir no início; “wait for” significa esperar por.", "explanation": "Comece com “Please”, use “wait” e complete com “for me”." },
-        { "id": "d05", "prompt": "Eu vou ligar para você mais tarde.", "translation": "Eu vou ligar para você mais tarde.", "blocks": ["you", "I", "later.", "will call"], "answer": ["I", "will call", "you", "later."], "rule": "Com will, usamos sujeito + will + verbo base + complemento.", "explanation": "Depois de “will”, o verbo fica na forma base: “will call”. “You” é o complemento." }
+        {
+          "id": "because-pattern-1-example-1",
+          "prompt": "Liguei porque precisava de ajuda.",
+          "translation": "Liguei porque precisava de ajuda.",
+          "blocks": [
+            "I",
+            "called",
+            "because",
+            "I",
+            "needed",
+            "help."
+          ],
+          "answer": [
+            "I",
+            "called",
+            "because",
+            "I",
+            "needed",
+            "help."
+          ],
+          "rule": "ação + because + motivo",
+          "explanation": "Padrão desta frase: ação + because + motivo. Organize os blocos para manter essa estrutura."
+        }
       ]
     },
     {
-      "id": "questions",
-      "name": "Perguntas",
+      "id": "contrast",
+      "name": "Contraste",
       "exercises": [
-        { "id": "q01", "prompt": "Você fala inglês?", "translation": "Você fala inglês?", "blocks": ["English?", "Do", "speak", "you"], "answer": ["Do", "you", "speak", "English?"], "rule": "No presente simples, muitas perguntas começam com do/does + sujeito + verbo base.", "explanation": "Comece com “Do”, coloque o sujeito “you” e use “speak” sem -s." },
-        { "id": "q02", "prompt": "Onde ela mora?", "translation": "Onde ela mora?", "blocks": ["does", "Where", "live?", "she"], "answer": ["Where", "does", "she", "live?"], "rule": "Pergunta com palavra interrogativa: palavra + does + sujeito + verbo base.", "explanation": "Depois de “does”, use “live” sem -s. O “s” já está em “does”." },
-        { "id": "q03", "prompt": "Você está pronto?", "translation": "Você está pronto?", "blocks": ["you", "Are", "ready?"], "answer": ["Are", "you", "ready?"], "rule": "Em perguntas com to be, o verbo vem antes do sujeito.", "explanation": "Inverta “you are”: a pergunta fica “Are you…?”" },
-        { "id": "q04", "prompt": "O que você está fazendo?", "translation": "O que você está fazendo?", "blocks": ["doing?", "are", "What", "you"], "answer": ["What", "are", "you", "doing?"], "rule": "No presente contínuo interrogativo: palavra interrogativa + am/is/are + sujeito + verbo-ing.", "explanation": "Use “What are you” antes do verbo com -ing: “doing”." },
-        { "id": "q05", "prompt": "Quando o ônibus chega?", "translation": "Quando o ônibus chega?", "blocks": ["the bus", "When", "arrive?", "does"], "answer": ["When", "does", "the bus", "arrive?"], "rule": "Com he/she/it, perguntas no presente simples usam does + sujeito + verbo base.", "explanation": "Use “does” antes do sujeito. Depois, deixe “arrive” sem -s." }
+        {
+          "id": "even-though-pattern-1-example-1",
+          "prompt": "Eu saí, embora estivesse chovendo.",
+          "translation": "Eu saí, embora estivesse chovendo.",
+          "blocks": [
+            "I",
+            "went",
+            "out",
+            "even",
+            "though",
+            "it",
+            "was",
+            "raining."
+          ],
+          "answer": [
+            "I",
+            "went",
+            "out",
+            "even",
+            "though",
+            "it",
+            "was",
+            "raining."
+          ],
+          "rule": "ação + even though + ideia de contraste",
+          "explanation": "Padrão desta frase: ação + even though + ideia de contraste. Organize os blocos para manter essa estrutura."
+        }
       ]
     },
     {
-      "id": "negative",
-      "name": "Frases negativas",
+      "id": "alternative",
+      "name": "Alternativa",
       "exercises": [
-        { "id": "n01", "prompt": "Eu não entendo.", "translation": "Eu não entendo.", "blocks": ["understand.", "I", "don't"], "answer": ["I", "don't", "understand."], "rule": "No presente simples negativo: sujeito + don't/doesn't + verbo base.", "explanation": "Depois de “don't”, use o verbo base “understand”." },
-        { "id": "n02", "prompt": "Ela não gosta de café.", "translation": "Ela não gosta de café.", "blocks": ["coffee.", "doesn't", "She", "like"], "answer": ["She", "doesn't", "like", "coffee."], "rule": "Com she/he/it, usamos doesn't + verbo base, sem -s no verbo principal.", "explanation": "O “s” está em “doesn't”; por isso, use “like”, não “likes”." },
-        { "id": "n03", "prompt": "Nós não estamos cansados.", "translation": "Nós não estamos cansados.", "blocks": ["tired.", "We", "not", "are"], "answer": ["We", "are", "not", "tired."], "rule": "Para negar com to be: sujeito + am/is/are + not + complemento.", "explanation": "Coloque “not” depois do verbo to be: “are not”." },
-        { "id": "n04", "prompt": "Ele não está trabalhando hoje.", "translation": "Ele não está trabalhando hoje.", "blocks": ["today.", "working", "isn't", "He"], "answer": ["He", "isn't", "working", "today."], "rule": "No presente contínuo negativo: sujeito + isn't/aren't + verbo-ing.", "explanation": "Use “isn't” depois de “He” e mantenha o verbo com -ing: “working”." },
-        { "id": "n05", "prompt": "Eu nunca acordo cedo.", "translation": "Eu nunca acordo cedo.", "blocks": ["early.", "wake up", "I", "never"], "answer": ["I", "never", "wake up", "early."], "rule": "Advérbios de frequência como never geralmente vêm antes do verbo principal.", "explanation": "Coloque “never” antes de “wake up”: “I never wake up…”." }
+        {
+          "id": "instead-pattern-1-example-1",
+          "prompt": "Vamos ficar em casa em vez disso.",
+          "translation": "Vamos ficar em casa em vez disso.",
+          "blocks": [
+            "Let’s",
+            "stay",
+            "home",
+            "instead."
+          ],
+          "answer": [
+            "Let’s",
+            "stay",
+            "home",
+            "instead."
+          ],
+          "rule": "ação escolhida + instead (a outra opção já foi mencionada)",
+          "explanation": "Padrão desta frase: ação escolhida + instead (a outra opção já foi mencionada). Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "instead-of-pattern-1-example-1",
+          "prompt": "Fomos a pé em vez de ir de carro.",
+          "translation": "Fomos a pé em vez de ir de carro.",
+          "blocks": [
+            "We",
+            "walked",
+            "instead",
+            "of",
+            "driving."
+          ],
+          "answer": [
+            "We",
+            "walked",
+            "instead",
+            "of",
+            "driving."
+          ],
+          "rule": "ação escolhida + instead of + outra ação em -ing",
+          "explanation": "Padrão desta frase: ação escolhida + instead of + outra ação em -ing. Organize os blocos para manter essa estrutura."
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": "Tempo",
+      "exercises": [
+        {
+          "id": "while-pattern-1-example-1",
+          "prompt": "Eu escutei enquanto ela falava.",
+          "translation": "Eu escutei enquanto ela falava.",
+          "blocks": [
+            "I",
+            "listened",
+            "while",
+            "she",
+            "talked."
+          ],
+          "answer": [
+            "I",
+            "listened",
+            "while",
+            "she",
+            "talked."
+          ],
+          "rule": "ação + while + ação que acontece ao mesmo tempo",
+          "explanation": "Padrão desta frase: ação + while + ação que acontece ao mesmo tempo. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "for-now-pattern-1-example-1",
+          "prompt": "Vamos parar aqui por enquanto.",
+          "translation": "Vamos parar aqui por enquanto.",
+          "blocks": [
+            "Let’s",
+            "stop",
+            "here",
+            "for",
+            "now."
+          ],
+          "answer": [
+            "Let’s",
+            "stop",
+            "here",
+            "for",
+            "now."
+          ],
+          "rule": "decisão temporária + for now",
+          "explanation": "Padrão desta frase: decisão temporária + for now. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "until-pattern-1-example-1",
+          "prompt": "Fique aqui até eu voltar.",
+          "translation": "Fique aqui até eu voltar.",
+          "blocks": [
+            "Stay",
+            "here",
+            "until",
+            "I",
+            "get",
+            "back."
+          ],
+          "answer": [
+            "Stay",
+            "here",
+            "until",
+            "I",
+            "get",
+            "back."
+          ],
+          "rule": "ação + until + momento em que ela termina",
+          "explanation": "Padrão desta frase: ação + until + momento em que ela termina. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "as-soon-as-pattern-1-example-1",
+          "prompt": "Me avise assim que descobrir.",
+          "translation": "Me avise assim que descobrir.",
+          "blocks": [
+            "Let",
+            "me",
+            "know",
+            "as",
+            "soon",
+            "as",
+            "you",
+            "find",
+            "out."
+          ],
+          "answer": [
+            "Let",
+            "me",
+            "know",
+            "as",
+            "soon",
+            "as",
+            "you",
+            "find",
+            "out."
+          ],
+          "rule": "ação + as soon as + evento que vem imediatamente antes",
+          "explanation": "Padrão desta frase: ação + as soon as + evento que vem imediatamente antes. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "hurry-pattern-1-example-1",
+          "prompt": "Se apressa ou vamos perder o ônibus.",
+          "translation": "Se apressa ou vamos perder o ônibus.",
+          "blocks": [
+            "Hurry",
+            "up",
+            "or",
+            "we’ll",
+            "miss",
+            "the",
+            "bus."
+          ],
+          "answer": [
+            "Hurry",
+            "up",
+            "or",
+            "we’ll",
+            "miss",
+            "the",
+            "bus."
+          ],
+          "rule": "hurry up + complemento opcional",
+          "explanation": "Padrão desta frase: hurry up + complemento opcional. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "arrive-pattern-1-example-1",
+          "prompt": "Vamos chegar ao aeroporto por volta das oito.",
+          "translation": "Vamos chegar ao aeroporto por volta das oito.",
+          "blocks": [
+            "We’ll",
+            "arrive",
+            "at",
+            "the",
+            "airport",
+            "around",
+            "eight."
+          ],
+          "answer": [
+            "We’ll",
+            "arrive",
+            "at",
+            "the",
+            "airport",
+            "around",
+            "eight."
+          ],
+          "rule": "arrive at + local específico (com home ou here, use direto)",
+          "explanation": "Padrão desta frase: arrive at + local específico (com home ou here, use direto). Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "spend-pattern-1-example-1",
+          "prompt": "Passo muito tempo lendo.",
+          "translation": "Passo muito tempo lendo.",
+          "blocks": [
+            "I",
+            "spend",
+            "a",
+            "lot",
+            "of",
+            "time",
+            "reading."
+          ],
+          "answer": [
+            "I",
+            "spend",
+            "a",
+            "lot",
+            "of",
+            "time",
+            "reading."
+          ],
+          "rule": "spend + tempo + verbo em -ing",
+          "explanation": "Padrão desta frase: spend + tempo + verbo em -ing. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "wake-up-pattern-1-example-1",
+          "prompt": "Você pode me acordar às sete?",
+          "translation": "Você pode me acordar às sete?",
+          "blocks": [
+            "Can",
+            "you",
+            "wake",
+            "me",
+            "up",
+            "at",
+            "seven?"
+          ],
+          "answer": [
+            "Can",
+            "you",
+            "wake",
+            "me",
+            "up",
+            "at",
+            "seven?"
+          ],
+          "rule": "wake + pronome + up (acordar alguém)",
+          "explanation": "Padrão desta frase: wake + pronome + up (acordar alguém). Organize os blocos para manter essa estrutura."
+        }
+      ]
+    },
+    {
+      "id": "manner",
+      "name": "Modo",
+      "exercises": [
+        {
+          "id": "without-pattern-1-example-1",
+          "prompt": "Ela saiu sem se despedir.",
+          "translation": "Ela saiu sem se despedir.",
+          "blocks": [
+            "She",
+            "left",
+            "without",
+            "saying",
+            "goodbye."
+          ],
+          "answer": [
+            "She",
+            "left",
+            "without",
+            "saying",
+            "goodbye."
+          ],
+          "rule": "ação + without + verbo em -ing",
+          "explanation": "Padrão desta frase: ação + without + verbo em -ing. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "without-pattern-2-example-1",
+          "prompt": "Saí sem meu celular.",
+          "translation": "Saí sem meu celular.",
+          "blocks": [
+            "I",
+            "left",
+            "without",
+            "my",
+            "phone."
+          ],
+          "answer": [
+            "I",
+            "left",
+            "without",
+            "my",
+            "phone."
+          ],
+          "rule": "ação + without + coisa ou pessoa",
+          "explanation": "Padrão desta frase: ação + without + coisa ou pessoa. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "thankfully-pattern-1-example-1",
+          "prompt": "Ainda bem que chegamos a tempo.",
+          "translation": "Ainda bem que chegamos a tempo.",
+          "blocks": [
+            "Thankfully,",
+            "we",
+            "got",
+            "there",
+            "in",
+            "time."
+          ],
+          "answer": [
+            "Thankfully,",
+            "we",
+            "got",
+            "there",
+            "in",
+            "time."
+          ],
+          "rule": "Thankfully, + situação que traz alívio",
+          "explanation": "Padrão desta frase: Thankfully, + situação que traz alívio. Organize os blocos para manter essa estrutura."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "name": "Comparação",
+      "exercises": [
+        {
+          "id": "than-pattern-1-example-1",
+          "prompt": "Este é melhor do que aquele.",
+          "translation": "Este é melhor do que aquele.",
+          "blocks": [
+            "This",
+            "one",
+            "is",
+            "better",
+            "than",
+            "that",
+            "one."
+          ],
+          "answer": [
+            "This",
+            "one",
+            "is",
+            "better",
+            "than",
+            "that",
+            "one."
+          ],
+          "rule": "comparativo + than + termo da comparação",
+          "explanation": "Padrão desta frase: comparativo + than + termo da comparação. Organize os blocos para manter essa estrutura."
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "name": "Referência",
+      "exercises": [
+        {
+          "id": "them-pattern-1-example-1",
+          "prompt": "Você ligou pra eles?",
+          "translation": "Você ligou pra eles?",
+          "blocks": [
+            "Did",
+            "you",
+            "call",
+            "them?"
+          ],
+          "answer": [
+            "Did",
+            "you",
+            "call",
+            "them?"
+          ],
+          "rule": "verbo + them para retomar pessoas ou coisas no plural",
+          "explanation": "Padrão desta frase: verbo + them para retomar pessoas ou coisas no plural. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "it-pattern-1-example-1",
+          "prompt": "Vou verificar isso mais tarde.",
+          "translation": "Vou verificar isso mais tarde.",
+          "blocks": [
+            "I’ll",
+            "check",
+            "it",
+            "later."
+          ],
+          "answer": [
+            "I’ll",
+            "check",
+            "it",
+            "later."
+          ],
+          "rule": "verbo + it para retomar uma coisa ou tarefa",
+          "explanation": "Padrão desta frase: verbo + it para retomar uma coisa ou tarefa. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "some-pattern-1-example-1",
+          "prompt": "Temos algumas perguntas.",
+          "translation": "Temos algumas perguntas.",
+          "blocks": [
+            "We",
+            "have",
+            "some",
+            "questions."
+          ],
+          "answer": [
+            "We",
+            "have",
+            "some",
+            "questions."
+          ],
+          "rule": "some + substantivo no plural ou incontável",
+          "explanation": "Padrão desta frase: some + substantivo no plural ou incontável. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "any-pattern-1-example-1",
+          "prompt": "Você pode escolher qualquer cor.",
+          "translation": "Você pode escolher qualquer cor.",
+          "blocks": [
+            "You",
+            "can",
+            "pick",
+            "any",
+            "color."
+          ],
+          "answer": [
+            "You",
+            "can",
+            "pick",
+            "any",
+            "color."
+          ],
+          "rule": "any + substantivo",
+          "explanation": "Padrão desta frase: any + substantivo. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "anyone-pattern-1-example-1",
+          "prompt": "Qualquer pessoa pode participar.",
+          "translation": "Qualquer pessoa pode participar.",
+          "blocks": [
+            "Anyone",
+            "can",
+            "join."
+          ],
+          "answer": [
+            "Anyone",
+            "can",
+            "join."
+          ],
+          "rule": "anyone sozinho já significa alguém ou qualquer pessoa",
+          "explanation": "Padrão desta frase: anyone sozinho já significa alguém ou qualquer pessoa. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "somewhere-pattern-1-example-1",
+          "prompt": "Deixei minhas chaves em algum lugar seguro.",
+          "translation": "Deixei minhas chaves em algum lugar seguro.",
+          "blocks": [
+            "I",
+            "left",
+            "my",
+            "keys",
+            "somewhere",
+            "safe."
+          ],
+          "answer": [
+            "I",
+            "left",
+            "my",
+            "keys",
+            "somewhere",
+            "safe."
+          ],
+          "rule": "somewhere + adjetivo",
+          "explanation": "Padrão desta frase: somewhere + adjetivo. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "anywhere-pattern-1-example-1",
+          "prompt": "Não acho minhas chaves em lugar nenhum.",
+          "translation": "Não acho minhas chaves em lugar nenhum.",
+          "blocks": [
+            "I",
+            "can’t",
+            "find",
+            "my",
+            "keys",
+            "anywhere."
+          ],
+          "answer": [
+            "I",
+            "can’t",
+            "find",
+            "my",
+            "keys",
+            "anywhere."
+          ],
+          "rule": "verbo + anywhere para indicar lugar",
+          "explanation": "Padrão desta frase: verbo + anywhere para indicar lugar. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "which-one-pattern-1-example-1",
+          "prompt": "Qual eu devo escolher?",
+          "translation": "Qual eu devo escolher?",
+          "blocks": [
+            "Which",
+            "one",
+            "should",
+            "I",
+            "choose?"
+          ],
+          "answer": [
+            "Which",
+            "one",
+            "should",
+            "I",
+            "choose?"
+          ],
+          "rule": "Which one + auxiliar + sujeito + verbo?",
+          "explanation": "Padrão desta frase: Which one + auxiliar + sujeito + verbo?. Organize os blocos para manter essa estrutura."
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "name": "Ações",
+      "exercises": [
+        {
+          "id": "avoid-pattern-1-example-1",
+          "prompt": "Evite tocar nos olhos.",
+          "translation": "Evite tocar nos olhos.",
+          "blocks": [
+            "Avoid",
+            "touching",
+            "your",
+            "eyes."
+          ],
+          "answer": [
+            "Avoid",
+            "touching",
+            "your",
+            "eyes."
+          ],
+          "rule": "avoid + verbo em -ing",
+          "explanation": "Padrão desta frase: avoid + verbo em -ing. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "hurry-pattern-1-example-1",
+          "prompt": "Se apressa ou vamos perder o ônibus.",
+          "translation": "Se apressa ou vamos perder o ônibus.",
+          "blocks": [
+            "Hurry",
+            "up",
+            "or",
+            "we’ll",
+            "miss",
+            "the",
+            "bus."
+          ],
+          "answer": [
+            "Hurry",
+            "up",
+            "or",
+            "we’ll",
+            "miss",
+            "the",
+            "bus."
+          ],
+          "rule": "hurry up + complemento opcional",
+          "explanation": "Padrão desta frase: hurry up + complemento opcional. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "borrow-pattern-1-example-1",
+          "prompt": "Você pode pegar uma caneta emprestada comigo.",
+          "translation": "Você pode pegar uma caneta emprestada comigo.",
+          "blocks": [
+            "You",
+            "can",
+            "borrow",
+            "a",
+            "pen",
+            "from",
+            "me."
+          ],
+          "answer": [
+            "You",
+            "can",
+            "borrow",
+            "a",
+            "pen",
+            "from",
+            "me."
+          ],
+          "rule": "borrow + coisa + from + pessoa",
+          "explanation": "Padrão desta frase: borrow + coisa + from + pessoa. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "lend-pattern-1-example-1",
+          "prompt": "Posso te emprestar um pouco de dinheiro.",
+          "translation": "Posso te emprestar um pouco de dinheiro.",
+          "blocks": [
+            "I",
+            "can",
+            "lend",
+            "you",
+            "some",
+            "money."
+          ],
+          "answer": [
+            "I",
+            "can",
+            "lend",
+            "you",
+            "some",
+            "money."
+          ],
+          "rule": "lend + pessoa + coisa",
+          "explanation": "Padrão desta frase: lend + pessoa + coisa. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "forget-pattern-1-example-1",
+          "prompt": "Eu sempre esqueço de carregar meu celular.",
+          "translation": "Eu sempre esqueço de carregar meu celular.",
+          "blocks": [
+            "I",
+            "always",
+            "forget",
+            "to",
+            "charge",
+            "my",
+            "phone."
+          ],
+          "answer": [
+            "I",
+            "always",
+            "forget",
+            "to",
+            "charge",
+            "my",
+            "phone."
+          ],
+          "rule": "forget to + verbo (esquecer de fazer algo)",
+          "explanation": "Padrão desta frase: forget to + verbo (esquecer de fazer algo). Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "miss-pattern-1-example-1",
+          "prompt": "Não quero perder meu voo.",
+          "translation": "Não quero perder meu voo.",
+          "blocks": [
+            "I",
+            "don’t",
+            "want",
+            "to",
+            "miss",
+            "my",
+            "flight."
+          ],
+          "answer": [
+            "I",
+            "don’t",
+            "want",
+            "to",
+            "miss",
+            "my",
+            "flight."
+          ],
+          "rule": "miss + pessoa, transporte ou compromisso",
+          "explanation": "Padrão desta frase: miss + pessoa, transporte ou compromisso. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "improve-pattern-1-example-1",
+          "prompt": "Você pode melhorar sua pronúncia com a prática.",
+          "translation": "Você pode melhorar sua pronúncia com a prática.",
+          "blocks": [
+            "You",
+            "can",
+            "improve",
+            "your",
+            "pronunciation",
+            "with",
+            "practice."
+          ],
+          "answer": [
+            "You",
+            "can",
+            "improve",
+            "your",
+            "pronunciation",
+            "with",
+            "practice."
+          ],
+          "rule": "improve + coisa ou habilidade",
+          "explanation": "Padrão desta frase: improve + coisa ou habilidade. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "arrive-pattern-1-example-1",
+          "prompt": "Vamos chegar ao aeroporto por volta das oito.",
+          "translation": "Vamos chegar ao aeroporto por volta das oito.",
+          "blocks": [
+            "We’ll",
+            "arrive",
+            "at",
+            "the",
+            "airport",
+            "around",
+            "eight."
+          ],
+          "answer": [
+            "We’ll",
+            "arrive",
+            "at",
+            "the",
+            "airport",
+            "around",
+            "eight."
+          ],
+          "rule": "arrive at + local específico (com home ou here, use direto)",
+          "explanation": "Padrão desta frase: arrive at + local específico (com home ou here, use direto). Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "leave-pattern-1-example-1",
+          "prompt": "Não deixe seu celular no carro.",
+          "translation": "Não deixe seu celular no carro.",
+          "blocks": [
+            "Don’t",
+            "leave",
+            "your",
+            "phone",
+            "in",
+            "the",
+            "car."
+          ],
+          "answer": [
+            "Don’t",
+            "leave",
+            "your",
+            "phone",
+            "in",
+            "the",
+            "car."
+          ],
+          "rule": "leave + coisa + lugar (deixar algo em algum lugar)",
+          "explanation": "Padrão desta frase: leave + coisa + lugar (deixar algo em algum lugar). Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "earn-pattern-1-example-1",
+          "prompt": "Você tem que conquistar a confiança deles.",
+          "translation": "Você tem que conquistar a confiança deles.",
+          "blocks": [
+            "You",
+            "have",
+            "to",
+            "earn",
+            "their",
+            "trust."
+          ],
+          "answer": [
+            "You",
+            "have",
+            "to",
+            "earn",
+            "their",
+            "trust."
+          ],
+          "rule": "earn + aquilo que se ganha ou conquista",
+          "explanation": "Padrão desta frase: earn + aquilo que se ganha ou conquista. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "spend-pattern-1-example-1",
+          "prompt": "Passo muito tempo lendo.",
+          "translation": "Passo muito tempo lendo.",
+          "blocks": [
+            "I",
+            "spend",
+            "a",
+            "lot",
+            "of",
+            "time",
+            "reading."
+          ],
+          "answer": [
+            "I",
+            "spend",
+            "a",
+            "lot",
+            "of",
+            "time",
+            "reading."
+          ],
+          "rule": "spend + tempo + verbo em -ing",
+          "explanation": "Padrão desta frase: spend + tempo + verbo em -ing. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "fix-pattern-1-example-1",
+          "prompt": "Precisamos resolver esse problema.",
+          "translation": "Precisamos resolver esse problema.",
+          "blocks": [
+            "We",
+            "need",
+            "to",
+            "fix",
+            "this",
+            "problem."
+          ],
+          "answer": [
+            "We",
+            "need",
+            "to",
+            "fix",
+            "this",
+            "problem."
+          ],
+          "rule": "fix + objeto ou problema",
+          "explanation": "Padrão desta frase: fix + objeto ou problema. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "lie-pattern-1-example-1",
+          "prompt": "Preciso me deitar por um minuto.",
+          "translation": "Preciso me deitar por um minuto.",
+          "blocks": [
+            "I",
+            "need",
+            "to",
+            "lie",
+            "down",
+            "for",
+            "a",
+            "minute."
+          ],
+          "answer": [
+            "I",
+            "need",
+            "to",
+            "lie",
+            "down",
+            "for",
+            "a",
+            "minute."
+          ],
+          "rule": "lie to + pessoa (mentir) · lie down (deitar-se)",
+          "explanation": "Padrão desta frase: lie to + pessoa (mentir) · lie down (deitar-se). Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "wake-up-pattern-1-example-1",
+          "prompt": "Você pode me acordar às sete?",
+          "translation": "Você pode me acordar às sete?",
+          "blocks": [
+            "Can",
+            "you",
+            "wake",
+            "me",
+            "up",
+            "at",
+            "seven?"
+          ],
+          "answer": [
+            "Can",
+            "you",
+            "wake",
+            "me",
+            "up",
+            "at",
+            "seven?"
+          ],
+          "rule": "wake + pronome + up (acordar alguém)",
+          "explanation": "Padrão desta frase: wake + pronome + up (acordar alguém). Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "pick-up-pattern-1-example-1",
+          "prompt": "Pode me buscar às seis?",
+          "translation": "Pode me buscar às seis?",
+          "blocks": [
+            "Can",
+            "you",
+            "pick",
+            "me",
+            "up",
+            "at",
+            "six?"
+          ],
+          "answer": [
+            "Can",
+            "you",
+            "pick",
+            "me",
+            "up",
+            "at",
+            "six?"
+          ],
+          "rule": "pick + pronome + up (por exemplo, pick me up)",
+          "explanation": "Padrão desta frase: pick + pronome + up (por exemplo, pick me up). Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "get-up-pattern-1-example-1",
+          "prompt": "Geralmente eu levanto às sete.",
+          "translation": "Geralmente eu levanto às sete.",
+          "blocks": [
+            "I",
+            "usually",
+            "get",
+            "up",
+            "at",
+            "seven."
+          ],
+          "answer": [
+            "I",
+            "usually",
+            "get",
+            "up",
+            "at",
+            "seven."
+          ],
+          "rule": "get up + at + horário",
+          "explanation": "Padrão desta frase: get up + at + horário. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "show-up-pattern-1-example-1",
+          "prompt": "Ele apareceu pra reunião?",
+          "translation": "Ele apareceu pra reunião?",
+          "blocks": [
+            "Did",
+            "he",
+            "show",
+            "up",
+            "for",
+            "the",
+            "meeting?"
+          ],
+          "answer": [
+            "Did",
+            "he",
+            "show",
+            "up",
+            "for",
+            "the",
+            "meeting?"
+          ],
+          "rule": "show up + for + evento ou compromisso",
+          "explanation": "Padrão desta frase: show up + for + evento ou compromisso. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "look-up-pattern-1-example-1",
+          "prompt": "Vou pesquisar isso.",
+          "translation": "Vou pesquisar isso.",
+          "blocks": [
+            "I’ll",
+            "look",
+            "it",
+            "up."
+          ],
+          "answer": [
+            "I’ll",
+            "look",
+            "it",
+            "up."
+          ],
+          "rule": "look + pronome + up (por exemplo, look it up)",
+          "explanation": "Padrão desta frase: look + pronome + up (por exemplo, look it up). Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "keep-up-pattern-1-example-1",
+          "prompt": "É difícil acompanhar seu ritmo.",
+          "translation": "É difícil acompanhar seu ritmo.",
+          "blocks": [
+            "It’s",
+            "hard",
+            "to",
+            "keep",
+            "up",
+            "with",
+            "you."
+          ],
+          "answer": [
+            "It’s",
+            "hard",
+            "to",
+            "keep",
+            "up",
+            "with",
+            "you."
+          ],
+          "rule": "keep up with + pessoa ou ritmo",
+          "explanation": "Padrão desta frase: keep up with + pessoa ou ritmo. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "give-up-pattern-1-example-1",
+          "prompt": "Não vou desistir da minha ideia.",
+          "translation": "Não vou desistir da minha ideia.",
+          "blocks": [
+            "I",
+            "won’t",
+            "give",
+            "up",
+            "on",
+            "my",
+            "idea."
+          ],
+          "answer": [
+            "I",
+            "won’t",
+            "give",
+            "up",
+            "on",
+            "my",
+            "idea."
+          ],
+          "rule": "give up on + algo ou alguém",
+          "explanation": "Padrão desta frase: give up on + algo ou alguém. Organize os blocos para manter essa estrutura."
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "name": "Comunicação",
+      "exercises": [
+        {
+          "id": "guess-pattern-1-example-1",
+          "prompt": "Acho que ele esqueceu.",
+          "translation": "Acho que ele esqueceu.",
+          "blocks": [
+            "I",
+            "guess",
+            "he",
+            "forgot."
+          ],
+          "answer": [
+            "I",
+            "guess",
+            "he",
+            "forgot."
+          ],
+          "rule": "I guess + ideia sobre a qual você tem dúvida",
+          "explanation": "Padrão desta frase: I guess + ideia sobre a qual você tem dúvida. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "complain-pattern-1-example-1",
+          "prompt": "Eu não quero reclamar disso.",
+          "translation": "Eu não quero reclamar disso.",
+          "blocks": [
+            "I",
+            "don’t",
+            "want",
+            "to",
+            "complain",
+            "about",
+            "it."
+          ],
+          "answer": [
+            "I",
+            "don’t",
+            "want",
+            "to",
+            "complain",
+            "about",
+            "it."
+          ],
+          "rule": "complain about + motivo da reclamação",
+          "explanation": "Padrão desta frase: complain about + motivo da reclamação. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "promise-pattern-1-example-1",
+          "prompt": "Prometo te ligar amanhã.",
+          "translation": "Prometo te ligar amanhã.",
+          "blocks": [
+            "I",
+            "promise",
+            "to",
+            "call",
+            "you",
+            "tomorrow."
+          ],
+          "answer": [
+            "I",
+            "promise",
+            "to",
+            "call",
+            "you",
+            "tomorrow."
+          ],
+          "rule": "promise to + verbo",
+          "explanation": "Padrão desta frase: promise to + verbo. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "trust-pattern-1-example-1",
+          "prompt": "Confio que você vai dar conta disso.",
+          "translation": "Confio que você vai dar conta disso.",
+          "blocks": [
+            "I",
+            "trust",
+            "you",
+            "to",
+            "handle",
+            "it."
+          ],
+          "answer": [
+            "I",
+            "trust",
+            "you",
+            "to",
+            "handle",
+            "it."
+          ],
+          "rule": "trust + pessoa + to + verbo",
+          "explanation": "Padrão desta frase: trust + pessoa + to + verbo. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "invite-pattern-1-example-1",
+          "prompt": "Podemos convidá-los pra vir com a gente?",
+          "translation": "Podemos convidá-los pra vir com a gente?",
+          "blocks": [
+            "Can",
+            "we",
+            "invite",
+            "them",
+            "to",
+            "come",
+            "with",
+            "us?"
+          ],
+          "answer": [
+            "Can",
+            "we",
+            "invite",
+            "them",
+            "to",
+            "come",
+            "with",
+            "us?"
+          ],
+          "rule": "invite + pessoa + to + evento ou verbo",
+          "explanation": "Padrão desta frase: invite + pessoa + to + evento ou verbo. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "lie-pattern-1-example-1",
+          "prompt": "Preciso me deitar por um minuto.",
+          "translation": "Preciso me deitar por um minuto.",
+          "blocks": [
+            "I",
+            "need",
+            "to",
+            "lie",
+            "down",
+            "for",
+            "a",
+            "minute."
+          ],
+          "answer": [
+            "I",
+            "need",
+            "to",
+            "lie",
+            "down",
+            "for",
+            "a",
+            "minute."
+          ],
+          "rule": "lie to + pessoa (mentir) · lie down (deitar-se)",
+          "explanation": "Padrão desta frase: lie to + pessoa (mentir) · lie down (deitar-se). Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "bring-up-pattern-1-example-1",
+          "prompt": "Vou tocar nesse assunto mais tarde.",
+          "translation": "Vou tocar nesse assunto mais tarde.",
+          "blocks": [
+            "I’ll",
+            "bring",
+            "it",
+            "up",
+            "later."
+          ],
+          "answer": [
+            "I’ll",
+            "bring",
+            "it",
+            "up",
+            "later."
+          ],
+          "rule": "bring + pronome + up (por exemplo, bring it up)",
+          "explanation": "Padrão desta frase: bring + pronome + up (por exemplo, bring it up). Organize os blocos para manter essa estrutura."
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "name": "Lugar",
+      "exercises": [
+        {
+          "id": "up-there-pattern-1-example-1",
+          "prompt": "Sua bolsa tá lá em cima.",
+          "translation": "Sua bolsa tá lá em cima.",
+          "blocks": [
+            "Your",
+            "bag",
+            "is",
+            "up",
+            "there."
+          ],
+          "answer": [
+            "Your",
+            "bag",
+            "is",
+            "up",
+            "there."
+          ],
+          "rule": "It’s + up there para indicar onde algo está",
+          "explanation": "Padrão desta frase: It’s + up there para indicar onde algo está. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "down-there-pattern-1-example-1",
+          "prompt": "Deixei meus sapatos lá embaixo.",
+          "translation": "Deixei meus sapatos lá embaixo.",
+          "blocks": [
+            "I",
+            "left",
+            "my",
+            "shoes",
+            "down",
+            "there."
+          ],
+          "answer": [
+            "I",
+            "left",
+            "my",
+            "shoes",
+            "down",
+            "there."
+          ],
+          "rule": "verbo + down there para indicar um lugar mais baixo",
+          "explanation": "Padrão desta frase: verbo + down there para indicar um lugar mais baixo. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "over-there-pattern-1-example-1",
+          "prompt": "Suas chaves estão ali.",
+          "translation": "Suas chaves estão ali.",
+          "blocks": [
+            "Your",
+            "keys",
+            "are",
+            "over",
+            "there."
+          ],
+          "answer": [
+            "Your",
+            "keys",
+            "are",
+            "over",
+            "there."
+          ],
+          "rule": "verbo + over there para indicar um ponto distante de você",
+          "explanation": "Padrão desta frase: verbo + over there para indicar um ponto distante de você. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "in-there-pattern-1-example-1",
+          "prompt": "Coloquei as chaves lá dentro.",
+          "translation": "Coloquei as chaves lá dentro.",
+          "blocks": [
+            "I",
+            "put",
+            "the",
+            "keys",
+            "in",
+            "there."
+          ],
+          "answer": [
+            "I",
+            "put",
+            "the",
+            "keys",
+            "in",
+            "there."
+          ],
+          "rule": "verbo + in there para indicar o interior de um lugar",
+          "explanation": "Padrão desta frase: verbo + in there para indicar o interior de um lugar. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "out-there-pattern-1-example-1",
+          "prompt": "Ainda não vá lá fora.",
+          "translation": "Ainda não vá lá fora.",
+          "blocks": [
+            "Don’t",
+            "go",
+            "out",
+            "there",
+            "yet."
+          ],
+          "answer": [
+            "Don’t",
+            "go",
+            "out",
+            "there",
+            "yet."
+          ],
+          "rule": "verbo + out there para falar do lado de fora",
+          "explanation": "Padrão desta frase: verbo + out there para falar do lado de fora. Organize os blocos para manter essa estrutura."
+        },
+        {
+          "id": "back-there-pattern-1-example-1",
+          "prompt": "Você viu aquela placa lá atrás?",
+          "translation": "Você viu aquela placa lá atrás?",
+          "blocks": [
+            "Did",
+            "you",
+            "see",
+            "that",
+            "sign",
+            "back",
+            "there?"
+          ],
+          "answer": [
+            "Did",
+            "you",
+            "see",
+            "that",
+            "sign",
+            "back",
+            "there?"
+          ],
+          "rule": "verbo + back there para indicar um ponto que ficou para trás",
+          "explanation": "Padrão desta frase: verbo + back there para indicar um ponto que ficou para trás. Organize os blocos para manter essa estrutura."
+        }
       ]
     }
   ]

@@ -8,10 +8,15 @@ Aplicativo estático para montar frases em inglês arrastando blocos com mouse, 
 - `styles.css`: visual responsivo e animação de confetes.
 - `app.js`: arrastar blocos, verificar respostas, explicações, áudio e categorias dinâmicas.
 - `content.json`: categorias e exercícios iniciais.
+- `books-stack.png`: ilustração transparente dos dois livros 3D, posicionada dentro da lousa, junto à instrução e à bandeira.
+
+O catálogo foi adaptado do JSON do app anterior: inclui os 53 padrões de frase distribuídos pelas 11 categorias originais. Alguns padrões aparecem em mais de uma categoria, como no catálogo de origem.
+
+O app salva no próprio navegador a categoria, o exercício atual, os blocos arrastados e as respostas já concluídas. Ao atualizar a página, ele retoma do mesmo ponto. Esse progresso fica salvo naquele navegador/dispositivo.
 
 ## Como abrir
 
-Publique a pasta inteira em um host estático, como GitHub Pages. O aplicativo usa `fetch()` para ler `content.json`, então abrir o `index.html` diretamente como arquivo local pode ser bloqueado pelo navegador.
+Publique todos os arquivos juntos na raiz do site estático, como GitHub Pages. O aplicativo usa `fetch()` para ler `content.json` e carrega a ilustração `books-stack.png`, então abrir o `index.html` diretamente como arquivo local pode ser bloqueado pelo navegador.
 
 ## Como adicionar exercícios
 
