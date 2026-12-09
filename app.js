@@ -17,7 +17,6 @@ const nextButton = document.querySelector("#next-button");
 const loadError = document.querySelector("#load-error");
 const confettiLayer = document.querySelector("#confetti-layer");
 const BOARD_DECORATION_SPACE = 91;
-const BLOCK_GAP = 8;
 
 let data;
 let currentCategory;
@@ -195,7 +194,6 @@ function createBlocks(shuffle, restoreSaved = true) {
         block.style.left = `${clamp(savedPositions[index].x, 3, board.clientWidth - block.offsetWidth - 3)}px`;
         block.style.top = `${clamp(savedPositions[index].y, 3, getBlockPlayHeight() - block.offsetHeight - 3)}px`;
       });
-      if (hasBlockOverlaps()) positionBlocks(false, null, getOrderedBlockIndexes());
     } else {
       positionBlocks(shuffle, previousOrder);
     }
@@ -207,9 +205,10 @@ function createBlocks(shuffle, restoreSaved = true) {
   });
 }
 
-function positionBlocks(shuffle, previousOrder = null, requestedOrder = null) {
+function positionBlocks(shuffle, previousOrder = null) {
   const w = board.clientWidth;
-  const order = requestedOrder ? [...requestedOrder] : blockElements.map((_, index) => index);
+  const h = getBlockPlayHeight();
+  const order = blockElements.map((_, index) => index);
   if (shuffle) {
     for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -237,26 +236,19 @@ function positionBlocks(shuffle, previousOrder = null, requestedOrder = null) {
   }
   if (line.length) lines.push(line);
 
-  const tallestBlock = Math.max(...blockElements.map(block => block.offsetHeight));
-  const rowGap = BLOCK_GAP;
-  const requiredBoardHeight = BOARD_DECORATION_SPACE + 12 + lines.length * tallestBlock + Math.max(0, lines.length - 1) * rowGap;
-  if (!board.dataset.baseHeight) board.dataset.baseHeight = String(board.clientHeight);
-  const baseHeight = Number(board.dataset.baseHeight) || board.clientHeight;
-  board.style.height = `${Math.max(baseHeight, requiredBoardHeight)}px`;
-  const h = getBlockPlayHeight();
-  const contentHeight = lines.length * tallestBlock + Math.max(0, lines.length - 1) * rowGap;
-  const firstRowTop = Math.max(4, (h - contentHeight) / 2);
+  const rowHeight = Math.max(54, Math.floor((h - 18) / Math.max(lines.length, 1)));
   lines.forEach((lineBlocks, row) => {
     const measured = lineBlocks.map(index => blockElements[index].offsetWidth);
     const totalWidth = measured.reduce((sum, value) => sum + value, 0) + (lineBlocks.length - 1) * 9;
     const leftStart = Math.max(8, (w - totalWidth) / 2);
-    const rowTop = firstRowTop + row * (tallestBlock + rowGap);
+    const rowTop = Math.floor((h - lines.length * rowHeight) / 2) + row * rowHeight;
     let left = leftStart;
-    lineBlocks.forEach(blockIndex => {
+    lineBlocks.forEach((blockIndex, col) => {
       const block = blockElements[blockIndex];
+      const jitter = Math.floor(Math.random() * 17) - 8;
       block.style.left = `${Math.max(4, Math.min(w - block.offsetWidth - 4, left))}px`;
-      block.style.top = `${Math.max(4, Math.min(h - block.offsetHeight - 4, rowTop + (tallestBlock - block.offsetHeight) / 2))}px`;
-      left += block.offsetWidth + 9;
+      block.style.top = `${Math.max(4, Math.min(h - block.offsetHeight - 4, rowTop + (rowHeight - block.offsetHeight) / 2 + jitter))}px`;
+      left += measured[col] + 9;
     });
   });
 }
@@ -294,79 +286,8 @@ function onPointerUp(event) {
   const element = event.currentTarget;
   element.classList.remove("dragging");
   element.removeEventListener("pointermove", onPointerMove);
-  settleDraggedBlock(element);
   pointerDrag = null;
   saveProgress();
-}
-
-function settleDraggedBlock(element) {
-  const index = Number(element.dataset.index);
-  const x = parseFloat(element.style.left) || 0;
-  const y = parseFloat(element.style.top) || 0;
-  const center = { x: x + element.offsetWidth / 2, y: y + element.offsetHeight / 2 };
-  let nearest = null;
-  let nearestDistance = Infinity;
-
-  blockElements.forEach(other => {
-    if (other === element) return;
-    const otherX = parseFloat(other.style.left) || 0;
-    const otherY = parseFloat(other.style.top) || 0;
-    const otherCenter = { x: otherX + other.offsetWidth / 2, y: otherY + other.offsetHeight / 2 };
-    const distance = Math.hypot(center.x - otherCenter.x, center.y - otherCenter.y);
-    if (distance < nearestDistance) {
-      nearest = { element: other, center: otherCenter };
-      nearestDistance = distance;
-    }
-  });
-
-  const snapDistance = nearest
-    ? Math.min(128, Math.max(62, (element.offsetWidth + nearest.element.offsetWidth) / 2 + 18))
-    : 0;
-  if (nearest && nearestDistance <= snapDistance) {
-    const anchorIndex = Number(nearest.element.dataset.index);
-    const order = getOrderedBlockIndexes().filter(blockIndex => blockIndex !== index);
-    const anchorPosition = order.indexOf(anchorIndex);
-    const dx = center.x - nearest.center.x;
-    const dy = center.y - nearest.center.y;
-    const insertBefore = Math.abs(dx) >= Math.abs(dy) ? dx < 0 : dy < 0;
-    order.splice(anchorPosition + (insertBefore ? 0 : 1), 0, index);
-    positionBlocks(false, null, order);
-    return;
-  }
-
-  const free = findNearestFreePosition(element, x, y);
-  element.style.left = `${free.x}px`;
-  element.style.top = `${free.y}px`;
-}
-
-function hasBlockOverlaps() {
-  return blockElements.some((block, index) => blockElements.slice(index + 1).some(other => blocksOverlap(block, other)));
-}
-
-function blocksOverlap(first, second) {
-  const gap = BLOCK_GAP;
-  const a = { x: parseFloat(first.style.left) || 0, y: parseFloat(first.style.top) || 0, w: first.offsetWidth, h: first.offsetHeight };
-  const b = { x: parseFloat(second.style.left) || 0, y: parseFloat(second.style.top) || 0, w: second.offsetWidth, h: second.offsetHeight };
-  return a.x < b.x + b.w + gap && a.x + a.w + gap > b.x && a.y < b.y + b.h + gap && a.y + a.h + gap > b.y;
-}
-
-function findNearestFreePosition(element, desiredX, desiredY) {
-  const maxX = Math.max(3, board.clientWidth - element.offsetWidth - 3);
-  const maxY = Math.max(3, getBlockPlayHeight() - element.offsetHeight - 3);
-  const step = 8;
-  const candidates = [];
-  for (let y = 3; y <= maxY; y += step) {
-    for (let x = 3; x <= maxX; x += step) {
-      candidates.push({ x, y, distance: (x - desiredX) ** 2 + (y - desiredY) ** 2 });
-    }
-  }
-  candidates.sort((a, b) => a.distance - b.distance);
-  const free = candidates.find(point => {
-    element.style.left = `${point.x}px`;
-    element.style.top = `${point.y}px`;
-    return blockElements.every(other => other === element || !blocksOverlap(element, other));
-  });
-  return free || { x: parseFloat(element.style.left) || 3, y: parseFloat(element.style.top) || 3 };
 }
 
 function onBlockKeyDown(event) {
@@ -379,9 +300,6 @@ function onBlockKeyDown(event) {
   const [dx, dy] = moves[event.key];
   element.style.left = `${clamp(parseFloat(element.style.left) + dx, 3, board.clientWidth - element.offsetWidth - 3)}px`;
   element.style.top = `${clamp(parseFloat(element.style.top) + dy, 3, getBlockPlayHeight() - element.offsetHeight - 3)}px`;
-  const free = findNearestFreePosition(element, parseFloat(element.style.left), parseFloat(element.style.top));
-  element.style.left = `${free.x}px`;
-  element.style.top = `${free.y}px`;
   saveProgress();
 }
 
